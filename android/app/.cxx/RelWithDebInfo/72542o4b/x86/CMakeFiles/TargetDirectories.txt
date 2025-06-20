@@ -1,0 +1,2 @@
+/Users/inurum5/Projects/Flutter Projects/Score_hcm/android/app/.cxx/RelWithDebInfo/72542o4b/x86/CMakeFiles/edit_cache.dir
+/Users/inurum5/Projects/Flutter Projects/Score_hcm/android/app/.cxx/RelWithDebInfo/72542o4b/x86/CMakeFiles/rebuild_cache.dir
