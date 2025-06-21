@@ -32,6 +32,8 @@ class ChangeInTimeOutTimeController extends GetxController{
   var lastName = "".obs;
   var firstName = "".obs;
   var employeeNumber = "".obs;
+  var submitTO = "".obs;
+
 
 
   final fromDateController = TextEditingController();
@@ -39,7 +41,7 @@ class ChangeInTimeOutTimeController extends GetxController{
   final inTimeController = TextEditingController();
   final outTimeController = TextEditingController();
   final descriptionController = TextEditingController();
-  final submitToController = TextEditingController();
+  // final submitToController = TextEditingController();
 
   List<String> reasonList = [
     "Training",
@@ -49,6 +51,9 @@ class ChangeInTimeOutTimeController extends GetxController{
     "Skipped Out Time",
     "Work From Home",
   ];
+
+  RxList<Data> approverListData = <Data>[].obs;
+
 
   Future<String> selectDate(BuildContext context) async {
     final DateTime? pickedDate = await showDatePicker(
@@ -87,11 +92,13 @@ class ChangeInTimeOutTimeController extends GetxController{
         approverListResponse = ApproverListResponse.fromJson(json.decode(response.body));
 
         if(approverListResponse != null && approverListResponse!.success == true){
+          approverListData.assignAll(approverListResponse?.data ?? []);
           id.value = approverListResponse?.data?.first.id ?? 0;
           firstName.value = approverListResponse?.data?.first.firstName ?? "";
           lastName.value = approverListResponse?.data?.first.lastName ?? "";
           employeeNumber.value = approverListResponse?.data?.first.employeeNumber ?? "";
-          submitToController.text = "${firstName.value} ${lastName.value}";
+          submitTO.value = "${firstName.value} ${lastName.value}";
+          // submitToController.text = "${firstName.value} ${lastName.value}";
         }
       }
       else{
@@ -116,7 +123,7 @@ class ChangeInTimeOutTimeController extends GetxController{
   void resetAllSelections() {
     fromDateController.clear();
     toDateController.clear();
-    submitToController.clear();
+    // submitToController.clear();
     descriptionController.clear();
     selectedReason.value = "";
     errorMessage.value = "";
@@ -161,7 +168,7 @@ class ChangeInTimeOutTimeController extends GetxController{
       return;
     }
 
-    if (submitToController.text.isEmpty) {
+    if (submitTO.value.isEmpty) {
       errorMessage.value = "Submit To information is missing";
       return;
     }

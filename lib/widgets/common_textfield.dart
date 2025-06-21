@@ -34,12 +34,14 @@ class CommonTextField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TextField(
+
       controller: controller,
       readOnly: readOnly,
       maxLines: maxLines,
       onTap: onTap,
       keyboardType: keyboardType,
       decoration: InputDecoration(
+        isDense: true,
         // hint: hint != null ? Text(hint!,style: hintStyle,) : const Text(""),
         //labelText: labelText,
         hintText: hint ?? "",

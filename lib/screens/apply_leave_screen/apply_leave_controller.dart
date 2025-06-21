@@ -40,8 +40,6 @@ class ApplyLeaveController extends GetxController {
   var submitTO = "".obs;
   var isApiDataFetched = false.obs;
   var errorMessage = "".obs;
-  List<dynamic> dynamicList = [];
-  List<dynamic> approverList = [];
   RxString selectedLeaveType = ''.obs;
   var selectedLeaveTypeIndex = 0.obs;
   RxInt selectedReasonId = 0.obs;
@@ -64,7 +62,6 @@ class ApplyLeaveController extends GetxController {
   final toDateController = TextEditingController();
   final compOffController = TextEditingController();
   final reasonController = TextEditingController();
-  final submitToController = TextEditingController();
   final descriptionController = TextEditingController();
   final contactPersonController = TextEditingController();
   final contactNumberController = TextEditingController();
@@ -121,7 +118,6 @@ class ApplyLeaveController extends GetxController {
           if (approverListData.isNotEmpty) {
             approverID.value = approverListData.first.approverId ?? 0;
             submitTO.value = approverListData.first.approverName ?? "";
-            submitToController.text = submitTO.value;
           }
           allReasons.clear();
           print("Leave Types Count: ${leaveTypes.length}");
@@ -262,7 +258,6 @@ class ApplyLeaveController extends GetxController {
     fromDateController.clear();
     toDateController.clear();
     reasonController.clear();
-    submitToController.clear();
     descriptionController.clear();
     contactPersonController.clear();
     contactNumberController.clear();
@@ -320,7 +315,7 @@ class ApplyLeaveController extends GetxController {
       return;
     }
 
-    if (submitToController.text.isEmpty) {
+    if (submitTO.value.isEmpty) {
       errorMessage.value = "Submit To information is missing";
       return;
     }
@@ -344,4 +339,5 @@ class ApplyLeaveController extends GetxController {
     // All validations passed
     submitLeaveRequest();
   }
+
 }
