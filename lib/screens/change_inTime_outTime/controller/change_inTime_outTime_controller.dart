@@ -211,8 +211,18 @@ class ChangeInTimeOutTimeController extends GetxController{
       final responseData = jsonDecode(response.body);
 
       if(response.statusCode == 200){
-        SnackbarHelper.showSnackbar(title: "Success", message: "${responseData["message"]}");
-        Get.offNamed(Routes.homeScreen);
+        if (responseData["success"] == true) {
+          SnackbarHelper.showSnackbar(
+              title: "Success",
+              message: "${responseData["message"]}"
+          );
+          Get.offNamed(Routes.homeScreen);
+        } else {
+          SnackbarHelper.showSnackbar(
+              title: "Error",
+              message: "${responseData["message"]}",
+          );
+        }
       }else{
         print('Failed to send leave request: ${response.statusCode}');
         SnackbarHelper.showSnackbar(title: "Error", message: "${responseData['message']}");

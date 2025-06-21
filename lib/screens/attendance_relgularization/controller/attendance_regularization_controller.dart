@@ -210,10 +210,20 @@ class AttendanceRegularizationController extends GetxController{
     try{
       final response = await http.post(url,headers: headers,body: body);
       final responseData = jsonDecode(response.body);
-
-      if(response.statusCode == 200){
-        SnackbarHelper.showSnackbar(title: "Success", message: "${responseData["message"]}");
-        Get.offNamed(Routes.homeScreen);
+      print("ResponseData ::: $responseData");
+      if(response.statusCode == 200  ){
+        if (responseData["success"] == true) {
+          SnackbarHelper.showSnackbar(
+              title: "Success",
+              message: "${responseData["message"]}"
+          );
+          Get.offNamed(Routes.homeScreen);
+        } else {
+          SnackbarHelper.showSnackbar(
+              title: "Error",
+              message: "${responseData["message"]}",
+          );
+        }
       }else{
         print('Failed to send leave request: ${response.statusCode}');
         SnackbarHelper.showSnackbar(title: "Error", message: "${responseData['message']}");
