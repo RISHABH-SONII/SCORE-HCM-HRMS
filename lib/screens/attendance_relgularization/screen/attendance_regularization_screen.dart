@@ -1,5 +1,6 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:score_hcm/screens/attendance_relgularization/controller/attendance_regularization_controller.dart';
 import 'package:score_hcm/utils/appColors.dart';
@@ -16,46 +17,54 @@ class AttendanceRegularizationScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.grey.shade300,
-      appBar: AppBar(
-        centerTitle: true,
-        title: Text("Attendance Regularization",
-            style: AppFonts.Inter.copyWith(color: Colors.white)),
-        iconTheme: const IconThemeData(color: Colors.white),
-        backgroundColor: AppColors.Purple,
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: const SystemUiOverlayStyle(
+        statusBarColor: AppColors.Purple,
+        statusBarIconBrightness: Brightness.light,
       ),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _buildDatePickerFields(context),
-              16.kh,
-              _buildTimePickerFields(context),
-              16.kh,
-              _buildImpFieldLabel("Reason"),
-              5.kh,
-              _buildReasonSelectDropDown(),
-              16.kh,
-              _buildImpFieldLabel("Submit To"),
-              5.kh,
-              _submitToDropDownBuilder(),
-              // _buildImpFieldLabel("Submit To"),
-              // 5.kh,
-              // CommonTextField(controller: controller.submitToController),
-              16.kh,
-              Text("Description :", style: AppFonts.Inter.copyWith()),
-              5.kh,
-              CommonTextField(
-                controller: controller.descriptionController,
-                maxLines: 5,
+      child: Scaffold(
+        backgroundColor: Colors.grey.shade300,
+        appBar: AppBar(
+          centerTitle: true,
+          title: Text("Attendance Regularization",
+              style: AppFonts.Inter.copyWith(color: Colors.white)),
+          iconTheme: const IconThemeData(color: Colors.white),
+          backgroundColor: AppColors.Purple,
+        ),
+        body: SafeArea(
+          child: SingleChildScrollView(
+            child: Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _buildDatePickerFields(context),
+                  16.kh,
+                  _buildTimePickerFields(context),
+                  16.kh,
+                  _buildImpFieldLabel("Reason"),
+                  5.kh,
+                  _buildReasonSelectDropDown(),
+                  16.kh,
+                  _buildImpFieldLabel("Submit To"),
+                  5.kh,
+                  _submitToDropDownBuilder(),
+                  // _buildImpFieldLabel("Submit To"),
+                  // 5.kh,
+                  // CommonTextField(controller: controller.submitToController),
+                  16.kh,
+                  Text("Description :", style: AppFonts.Inter.copyWith()),
+                  5.kh,
+                  CommonTextField(
+                    controller: controller.descriptionController,
+                    maxLines: 5,
+                  ),
+                  16.kh,
+                  _buildErrorMessage(),
+                  _buildActionButtons(),
+                ],
               ),
-              16.kh,
-              _buildErrorMessage(),
-              _buildActionButtons(),
-            ],
+            ),
           ),
         ),
       ),
@@ -255,9 +264,15 @@ class AttendanceRegularizationScreen extends StatelessWidget {
                   final picked = await showTimePicker(
                     context: context,
                     initialTime: TimeOfDay.now(),
+                    builder:(context, child) {
+                      return MediaQuery(
+                        data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: false),
+                        child: child!,);
+                    },
                   );
                   if (picked != null) {
-                    controller.inTimeController.text = picked.format(context);
+                    var x = controller.formatTo12Hour(picked);
+                    controller.inTimeController.text = x;
                     controller.errorMessage.value = "";
                   }
                 },
@@ -289,9 +304,13 @@ class AttendanceRegularizationScreen extends StatelessWidget {
                 final picked = await showTimePicker(
                   context: context,
                   initialTime: TimeOfDay.now(),
+                  builder: (context, child) {
+                    return MediaQuery(data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: false),child: child!,);
+                  },
                 );
                 if (picked != null) {
-                  controller.outTimeController.text = picked.format(context);
+                  var x = controller.formatTo12Hour(picked);
+                  controller.outTimeController.text = x;
                   controller.errorMessage.value = "";
                 }
               },
@@ -326,7 +345,7 @@ class AttendanceRegularizationScreen extends StatelessWidget {
   }
 
   Widget _buildActionButtons() {
-    return Row(
+    return Obx(() => !controller.isSendingRequest.value ? Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         ElevatedButton(
@@ -347,7 +366,7 @@ class AttendanceRegularizationScreen extends StatelessWidget {
               style: AppFonts.Inter.copyWith(color: Colors.white)),
         ),
       ],
-    );
+    ): const Center(child: CircularProgressIndicator()));
   }
 
   Widget _submitToDropDownBuilder() {

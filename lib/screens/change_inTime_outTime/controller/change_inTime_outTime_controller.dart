@@ -33,6 +33,8 @@ class ChangeInTimeOutTimeController extends GetxController{
   var firstName = "".obs;
   var employeeNumber = "".obs;
   var submitTO = "".obs;
+  var isSendingRequest = false.obs;
+
 
 
 
@@ -53,6 +55,13 @@ class ChangeInTimeOutTimeController extends GetxController{
   ];
 
   RxList<Data> approverListData = <Data>[].obs;
+
+  String formatTo12Hour(TimeOfDay time) {
+    final hour = time.hourOfPeriod == 0 ? 12 : time.hourOfPeriod;
+    final minute = time.minute.toString().padLeft(2, '0');
+    final period = time.period == DayPeriod.am ? 'AM' : 'PM';
+    return '${hour.toString().padLeft(2, '0')}:$minute $period';
+  }
 
 
   Future<String> selectDate(BuildContext context) async {
@@ -187,6 +196,8 @@ class ChangeInTimeOutTimeController extends GetxController{
     print("reason :: ${selectedReason.value}");
     print("employeeNumber :: ${employeeNumber.value}");
 
+    isSendingRequest.value = true;
+
     final url = Uri.parse(ApiUrls.changeInOutTimeRequest);
 
     var headers = {
@@ -216,18 +227,22 @@ class ChangeInTimeOutTimeController extends GetxController{
               title: "Success",
               message: "${responseData["message"]}"
           );
+          isSendingRequest.value = false;
           Get.offNamed(Routes.homeScreen);
         } else {
+          isSendingRequest.value = false;
           SnackbarHelper.showSnackbar(
               title: "Error",
               message: "${responseData["message"]}",
           );
         }
       }else{
+        isSendingRequest.value = false;
         print('Failed to send leave request: ${response.statusCode}');
         SnackbarHelper.showSnackbar(title: "Error", message: "${responseData['message']}");
       }
     }catch(e){
+      isSendingRequest.value = false;
       print('Error: $e');
       SnackbarHelper.showSnackbar(title: "Error", message: "Something went wrong try after sometime.");
     }

@@ -253,7 +253,7 @@ class HomeController extends GetxController {
         inFencing.value = true;
         message = "Location recorded (geofencing not required)";
       }
-      SnackbarHelper.showSnackbar(title: "Location Status", message: message);
+      // SnackbarHelper.showSnackbar(title: "Location Status", message: message);
     } catch (e) {
       DialogHelper.dismissDialog();
       inFencing.value = false;
@@ -573,9 +573,12 @@ class HomeController extends GetxController {
       final XFile? image = await _picker.pickImage(
         source: source == "Camera" ? ImageSource.camera : ImageSource.gallery,
       );
-
-      if (image == null) return;
-
+      DialogHelper.showLoading();
+      if (image == null)
+        {
+          DialogHelper.dismissDialog();
+          return;
+        }
       var rotatedImage = await FlutterExifRotation.rotateImage(path: image.path);
      final faces = await _facesdkPlugin.extractFaces(rotatedImage.path);
      if (faces.isEmpty) {
@@ -589,6 +592,7 @@ class HomeController extends GetxController {
         return;
       }
 
+      DialogHelper.dismissDialog();
       // Ask the user for a name.
       String? name = await _askForName();
       if (name == null || name.trim().isEmpty) {
