@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-
-import '../routes/routes.dart';
+import 'package:score_hcm/routes/app_pages.dart';
 import '../secure_storage.dart';
 
 class ExitDialogScreen extends StatelessWidget {
@@ -58,6 +57,7 @@ class ExitDialogScreen extends StatelessWidget {
                           left: 50,
                           child: TextButton(
                             onPressed: () async {
+                              await SecureStorage().deleteAllData();
                               logOut(context);
                               Navigator.of(context).pop(true);
                             },

@@ -1,11 +1,11 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:score_hcm/routes/routes.dart';
+import 'package:score_hcm/routes/app_pages.dart';
+import 'package:score_hcm/screens/home_screen/controller/home_controller.dart';
 import 'package:score_hcm/utils/appColors.dart';
 import 'package:score_hcm/utils/appfonts.dart';
-
-import '../screens/home_screen/controller/home_controller.dart';import 'dart:convert';
+import 'dart:convert';
 
 import 'exit_widget.dart';
 
@@ -82,7 +82,7 @@ class CustomDrawer extends StatelessWidget {
                             Visibility(
                               visible: homeController.isAttendanceMode.value,
                               child: _buildDrawerItem(Icons.check_circle, 'Mark Attendance', () {
-                                homeController.callMarkAttendanceAPI();
+                                homeController.markAttendance();
                               }),
                             ),
                             _buildDrawerItem(Icons.schedule, 'Attendance Regularization', () {
@@ -94,30 +94,13 @@ class CustomDrawer extends StatelessWidget {
                             _buildDrawerItem(Icons.assignment, 'Apply For Leave', () {
                               Get.toNamed(Routes.applyLeave);
                             }),
-                            _buildDrawerItem(Icons.monetization_on, 'Apply For Loan', () {
-                              // Navigate to Apply For Loan page
-                              Navigator.pushNamed(context, '/applyLoan');
+                            _buildDrawerItem(Icons.assignment, 'Approve attendance', () {
+                              Get.toNamed(Routes.approveAttendanceList);
                             }),
-                            _buildDrawerItem(Icons.receipt, 'View Pay Slip', () {
-                              // Navigate to View Pay Slip page
-                              Navigator.pushNamed(context, '/viewPaySlip');
+                            _buildDrawerItem(Icons.assignment, 'Approve leave', () {
+                              Get.toNamed(Routes.approveLeaveList);
                             }),
-                            _buildDrawerItem(Icons.help, 'New Query', () {
-                              // Navigate to New Query page
-                              Navigator.pushNamed(context, '/newQuery');
-                            }),
-                            _buildDrawerItem(Icons.lock, 'Change Password', () {
-                              // Navigate to Change Password page
-                              Navigator.pushNamed(context, '/changePassword');
-                            }),
-                            _buildDrawerItem(Icons.policy, 'Policy', () {
-                              // Navigate to Policy page
-                              Navigator.pushNamed(context, '/policy');
-                            }),
-                            _buildDrawerItem(Icons.calendar_today, 'View Holiday', () {
-                              // Navigate to View Holiday page
-                              Navigator.pushNamed(context, '/viewHoliday');
-                            }),
+
                             _buildDrawerItem(Icons.logout, 'LogOut', () async {
 
                                 bool? result = await showDialog<bool>(

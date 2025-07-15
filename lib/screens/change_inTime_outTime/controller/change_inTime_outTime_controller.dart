@@ -5,7 +5,7 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:score_hcm/network/response_models/approver_list_response/approver_list_response.dart';
 import 'package:score_hcm/network/retrofit/ApiEndPoints.dart';
-import 'package:score_hcm/routes/routes.dart';
+import 'package:score_hcm/routes/app_pages.dart';
 import 'package:score_hcm/secure_storage.dart';
 import 'package:http/http.dart' as http;
 import 'package:score_hcm/utils/snackbar_helper.dart';

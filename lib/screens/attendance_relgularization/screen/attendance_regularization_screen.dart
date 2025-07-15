@@ -5,9 +5,8 @@ import 'package:get/get.dart';
 import 'package:score_hcm/screens/attendance_relgularization/controller/attendance_regularization_controller.dart';
 import 'package:score_hcm/utils/appColors.dart';
 import 'package:score_hcm/utils/app_extensions.dart';
+import 'package:score_hcm/utils/appfonts.dart';
 import 'package:score_hcm/widgets/common_textfield.dart';
-
-import '../../../utils/appfonts.dart';
 
 class AttendanceRegularizationScreen extends StatelessWidget {
   AttendanceRegularizationScreen({super.key});

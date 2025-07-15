@@ -5,12 +5,12 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:score_hcm/network/response_models/approver_list_response/approver_list_response.dart';
 import 'package:score_hcm/network/retrofit/ApiEndPoints.dart';
-import 'package:score_hcm/routes/routes.dart';
+import 'package:score_hcm/routes/app_pages.dart';
 import 'package:score_hcm/secure_storage.dart';
 import 'package:http/http.dart' as http;
 import 'package:score_hcm/utils/snackbar_helper.dart';
 
-import '../../../network/response_models/get_leaveType_response/get_leaveType_response.dart';
+// import '../../../network/response_models/get_leaveType_response/get_leaveType_response.dart';
 
 class AttendanceRegularizationController extends GetxController{
 
@@ -183,10 +183,10 @@ class AttendanceRegularizationController extends GetxController{
     }
 
     // All validations passed
-    submitLeaveRequest();
+    submitAttendanceRegularizationRequest();
   }
 
-  Future<void> submitLeaveRequest() async {
+  Future<void> submitAttendanceRegularizationRequest() async {
     isSendingRequest.value = true;
 
     print("id :: ${id.value}");
@@ -221,7 +221,7 @@ class AttendanceRegularizationController extends GetxController{
       final response = await http.post(url,headers: headers,body: body);
       final responseData = jsonDecode(response.body);
       print("ResponseData ::: $responseData");
-      if(response.statusCode == 200  ){
+      if(response.statusCode == 200 ){
         if (responseData["success"] == true) {
           SnackbarHelper.showSnackbar(
               title: "Success",
@@ -232,7 +232,7 @@ class AttendanceRegularizationController extends GetxController{
         } else {
           isSendingRequest.value = false;
           SnackbarHelper.showSnackbar(
-              title: "Error",
+              title: "Attendance Status",
               message: "${responseData["message"]}",
           );
         }

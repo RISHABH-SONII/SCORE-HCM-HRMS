@@ -34,7 +34,6 @@ class CommonTextField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TextField(
-
       controller: controller,
       readOnly: readOnly,
       maxLines: maxLines,
@@ -52,14 +51,14 @@ class CommonTextField extends StatelessWidget {
         disabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide: const BorderSide(
-            color: Colors.white,
+            color: Colors.grey,
             width: 1,
           ),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide: const BorderSide(
-            color: Colors.white,
+            color: Colors.grey,
             width: 1,
           ),
         ),

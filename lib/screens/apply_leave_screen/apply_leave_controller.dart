@@ -4,12 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 import 'package:intl/intl.dart';
+import 'package:score_hcm/network/response_models/get_leaveType_response/get_leaveType_response.dart';
 import 'package:score_hcm/network/retrofit/ApiEndPoints.dart';
-import 'package:score_hcm/routes/routes.dart';
+import 'package:score_hcm/routes/app_pages.dart';
 import 'package:score_hcm/secure_storage.dart';
 import 'package:score_hcm/utils/snackbar_helper.dart';
 
-import '../../network/response_models/get_leaveType_response/get_leaveType_response.dart';
 
 class ApplyLeaveController extends GetxController {
   LeaveTypeResponse? leaveResonse;

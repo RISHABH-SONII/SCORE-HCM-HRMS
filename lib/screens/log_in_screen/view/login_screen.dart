@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:score_hcm/utils/appfonts.dart';
+import 'package:score_hcm/utils/dialog_helper.dart';
 
-import '../../../utils/dialog_helper.dart';
 import '../controller/login_controller.dart';
 
 class LoginScreen extends StatelessWidget {

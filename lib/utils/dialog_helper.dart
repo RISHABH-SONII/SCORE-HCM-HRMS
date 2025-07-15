@@ -78,7 +78,9 @@ class DialogHelper {
   }
 
 
-  static void dismissDialog(){
-    Get.back();
+  static void dismissDialog() {
+    if (Get.isDialogOpen == true) {
+      Get.back();
+    }
   }
 }

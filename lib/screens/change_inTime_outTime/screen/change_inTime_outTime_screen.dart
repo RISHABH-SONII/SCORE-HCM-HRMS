@@ -1,13 +1,13 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:score_hcm/screens/change_inTime_outTime/controller/change_inTime_outTime_controller.dart';
 import 'package:get/get.dart';
+import 'package:score_hcm/screens/change_inTime_outTime/controller/change_inTime_outTime_controller.dart';
 import 'package:score_hcm/utils/appColors.dart';
 import 'package:score_hcm/utils/app_extensions.dart';
 import 'package:score_hcm/utils/appfonts.dart';
+import 'package:score_hcm/widgets/common_textfield.dart';
 
-import '../../../widgets/common_textfield.dart';
 
 class ChangeInTimeOutTimeScreen extends StatelessWidget {
   ChangeInTimeOutTimeScreen({super.key});

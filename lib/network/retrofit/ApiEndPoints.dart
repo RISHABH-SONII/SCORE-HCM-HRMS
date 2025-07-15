@@ -1,18 +1,54 @@
 class ApiUrls {
-
   //Base URL
   static const String baseUrl = "https://www.scorehcm.com";
 
   //Static URLs
-  static const String markAttendance = "$baseUrl/company/markattendanceAndroid.html";
-  static const String fetchApproverList = "$baseUrl/company/approverlistandroid.html";
-  static const String applayForLeaveAndroid = "$baseUrl/company/applayForLeaveAndroid.html";
-  static const String leaveInfoAndroid = "$baseUrl/company/leaveInfoAndroid.html";
-  static const String saveLeaveRequestAndroid = "$baseUrl/company/saveLeaveRequestAndroid.html";
-  static const String requestForAttendanceRegularization = "$baseUrl/company/saveAttendanceRequest4.html";
-  static const String changeInOutTimeRequest = "$baseUrl/company/saveChangeTimeRequestAndroid.html";
+  static const String markAttendance =
+      "$baseUrl/company/markattendanceAndroid.html";
+  static const String fetchApproverList =
+      "$baseUrl/company/approverlistandroid.html";
+  static const String applayForLeaveAndroid =
+      "$baseUrl/company/applayForLeaveAndroid.html";
+  static const String leaveInfoAndroid =
+      "$baseUrl/company/leaveInfoAndroid.html";
+  static const String saveLeaveRequestAndroid =
+      "$baseUrl/company/saveLeaveRequestAndroid.html";
+  static const String requestForAttendanceRegularization =
+      "$baseUrl/company/saveAttendanceRequest4.html";
+  static const String changeInOutTimeRequest =
+      "$baseUrl/company/saveChangeTimeRequestAndroid.html";
+  static const String registerFaceIdRequest =
+      "$baseUrl/company/registerFacialId.html";
+  static const String viewLeaveStatusAndroid =
+      "$baseUrl/company/viewLeaveStatusAndroid.html";
+
+  //admin access api's
+  static const String attendanceListForApprover =
+      "$baseUrl/company/manageAttendanceRequestAndroid.html";
+  static const String rejectAttendanceRequestAndroid =
+      "$baseUrl/company/rejectAttendanceRequestAndroid.html";
+  static const String approveMultipleAttendanceRequest =
+      "$baseUrl/company/approveMultipleAttendanceRequestAndroid.html";
+  static const String rejectMultipleAttendanceRequestAndroid =
+      "$baseUrl/company/rejectMultipleAttendanceRequestAndroid.html";
+
+
+  static const String approveMultipleLeaveRequest = "$baseUrl/company/approveMultipleLeaveRequestAndroid.html";
+  // static const String rejectLeaveRequestAndroid =
+  //     "$baseUrl/company/rejectLeaveRequestAndroid.html";
+  static const String rejectMultipleLeaveRequestAndroid =
+      "$baseUrl/company/rejectMultipleLeaveRequestAndroid.html";
+
 
   // Dynamic URLs
   static String login(String username, String password, String companyCode) =>
       "$baseUrl/login.html?uname=$username&pwd=$password&loginCompanycode=$companyCode";
+
+  static String approveAttendanceRequestAndroid(String id) => "$baseUrl/company/approveAttendanceRequestAndroid.html?id=$id";
+
+  static String getLeaveRequestListAndroid(int employeeId) => "$baseUrl/company/getLeaveRequestListAndroid.html?employeeId=$employeeId";
+
+  // static String approveLeaveRequestAndroid(String leaveId,String reason) => "$baseUrl/company/approveAttendanceRequestAndroid.html?leaveId=$leaveId&reason=$reason";
+
+
 }
