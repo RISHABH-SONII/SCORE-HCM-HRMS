@@ -225,26 +225,19 @@ class AttendanceListForApproverScreen extends StatelessWidget {
                                     flex: 2,
                                     child: TextButton(
                                       onPressed: () async {
-                                        await _secureStorage.writeSecureData(
-                                            "requestId", reqId.toString());
-                                        await _secureStorage.writeSecureData(
-                                            "reason", reason);
-                                        await _secureStorage.writeSecureData(
-                                            "inTime", inTime);
-                                        await _secureStorage.writeSecureData(
-                                            "description", description);
-                                        await _secureStorage.writeSecureData(
-                                            "outTime", outTime);
-                                        await _secureStorage.writeSecureData(
-                                            "employeeName", employeeName);
-                                        await _secureStorage.writeSecureData(
-                                            "employeeNo", employeeNo);
-                                        await _secureStorage.writeSecureData(
-                                            "employeeId",
-                                            employeeId.toString());
-                                        await _secureStorage.writeSecureData(
-                                            "date", date.toString());
-                                        Get.toNamed(Routes.approveAttendance);
+                                        await controller.fetchAttendanceOutFencingList();
+                                        Get.toNamed(Routes.approveAttendance,arguments: {
+                                          "requestId":reqId.toString(),
+                                          "reason":reason,
+                                          "inTime":inTime,
+                                          "description":description,
+                                          "outTime":outTime,
+                                          "employeeName":employeeName,
+                                          "employeeNo":employeeNo,
+                                          "employeeId":employeeId.toString(),
+                                          "date":date.toString(),
+                                          "outFencingRecord":controller.attendanceOutFencingList,
+                                        });
                                       },
                                       child: const Text(
                                         "View",

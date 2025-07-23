@@ -48,7 +48,7 @@ class LeaveListForApproverController extends GetxController {
 
   Future<void> approveMultipleLeaveRequest() async {
     final cookie = await _secureStorage.readSecureData("cookie");
-    if (cookie != null || cookie.isEmpty) {
+    if (cookie == null || cookie.isEmpty) {
       _handleError("Authentication cookie not found");
       return;
     }
@@ -86,7 +86,7 @@ class LeaveListForApproverController extends GetxController {
       if (status == "true") {
         SnackbarHelper.showSnackbar(title: "Success", message: message);
         selectedRequestIds.clear();
-        await fetchLeaveList();
+        await fetchLeaveList(showLoader: false);
       } else {
         SnackbarHelper.showSnackbar(title: "Approval Failed", message: message);
       }
@@ -103,7 +103,7 @@ class LeaveListForApproverController extends GetxController {
 
   Future<void> rejectMultipleLeaveRequest() async {
     final cookie = await _secureStorage.readSecureData("cookie");
-    if (cookie != null || cookie.isEmpty) {
+    if (cookie == null || cookie.isEmpty) {
       _handleError("Authentication cookie not found");
       return;
     }
@@ -139,7 +139,7 @@ class LeaveListForApproverController extends GetxController {
         selectedRequestIds.clear();
         multipleReqRejectionReason.clear();
         SnackbarHelper.showSnackbar(title: "Success", message: message); // optional
-        await fetchLeaveList();
+        await fetchLeaveList(showLoader: false);
       }else{
         SnackbarHelper.showSnackbar(title: "Rejecting Request Failed", message: message);
       }
@@ -154,7 +154,7 @@ class LeaveListForApproverController extends GetxController {
     }
   }
 
-  Future<void> fetchLeaveList() async {
+  Future<void> fetchLeaveList({bool showLoader = true}) async {
     final employeeId =
         int.tryParse(await _secureStorage.readSecureData("employeeId"));
     final cookie = await _secureStorage.readSecureData("cookie");
@@ -172,7 +172,7 @@ class LeaveListForApproverController extends GetxController {
     print("employeeId ::: $employeeId");
 
     // Show loading indicator
-    DialogHelper.showLoading();
+    if (showLoader) DialogHelper.showLoading();
 
     try {
       final response = await http.get(
@@ -182,7 +182,7 @@ class LeaveListForApproverController extends GetxController {
         },
       ).timeout(const Duration(seconds: 5));
 
-      DialogHelper.dismissDialog();
+      if (showLoader) DialogHelper.dismissDialog();
 
       if (response.statusCode != 200) {
         _handleError("Failed to fetch leave list: HTTP ${response.statusCode}");

@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:score_hcm/network/response_models/attendance_outFencing_listResponse/attendance_outFencing_listResponse.dart';
 import 'package:score_hcm/network/retrofit/ApiEndPoints.dart';
 import 'package:score_hcm/screens/admin_access/attendance_list_for_approver/attendance_list_for_approver_controller.dart';
 import 'package:score_hcm/secure_storage.dart';
@@ -13,6 +14,8 @@ import 'package:http/http.dart' as http;
 import '../../../utils/snackbar_helper.dart';
 
 class AttendanceApproveController extends GetxController {
+
+  late final Map<String,dynamic> fetchedJson;
 
   AttendanceListForApproverController listController = Get.find();
   final SecureStorage _secureStorage = SecureStorage();
@@ -32,36 +35,36 @@ class AttendanceApproveController extends GetxController {
 
   RxString reqId = "".obs;
 
+  RxList<AttendanceOutFencingList> attendanceOutFencingList =
+      <AttendanceOutFencingList>[].obs;
+
   @override
   void onInit() async {
     super.onInit();
+    fetchedJson = await Get.arguments;
     await valueAssigner();
   }
 
   Future<void> valueAssigner() async {
-    int timestamp =
-        int.tryParse(await _secureStorage.readSecureData("date")) ?? 0;
+
+    attendanceOutFencingList = fetchedJson["outFencingRecord"] ?? [];
+    int timestamp = int.tryParse(fetchedJson["date"]) ?? 0;
     DateTime date = DateTime.fromMillisecondsSinceEpoch(timestamp);
     String formattedDate = DateFormat('dd-MM-yyyy').format(date);
 
     //assign
-    reqId.value = await _secureStorage.readSecureData("requestId") ?? "";
+    reqId.value = fetchedJson["requestId"] ?? "";
     temporaryController.text = reqId.value;
     fromDateController.text = formattedDate;
     toDateController.text = formattedDate;
-    inTimeController.text = await _secureStorage.readSecureData("inTime") ?? "";
-    outTimeController.text =
-        await _secureStorage.readSecureData("outTime") ?? "";
-    reasonController.text = await _secureStorage.readSecureData("reason") ?? "";
-    descriptionController.text =
-        await _secureStorage.readSecureData("description") ?? "";
+    inTimeController.text = fetchedJson["inTime"] ?? "";
+    outTimeController.text = fetchedJson["outTime"] ?? "";
+    reasonController.text = fetchedJson["reason"] ?? "";
+    descriptionController.text = fetchedJson["description"] ?? "";
 
-    employeeIdController.text =
-        await _secureStorage.readSecureData("employeeId") ?? "0";
-    employeeNameController.text =
-        await _secureStorage.readSecureData("employeeName") ?? "";
-    employeeNoController.text =
-        await _secureStorage.readSecureData("employeeNo") ?? "";
+    employeeIdController.text = fetchedJson["employeeId"] ?? "0";
+    employeeNameController.text = fetchedJson["employeeName"] ?? "";
+    employeeNoController.text =fetchedJson["employeeNo"] ?? "";
   }
 
   Future<void> approveAttendanceRequest(String requestId) async {

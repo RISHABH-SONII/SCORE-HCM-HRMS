@@ -14,6 +14,8 @@ class CommonTextField extends StatelessWidget {
   final int? maxLines;
   final String? hint;
   final TextStyle? hintStyle;
+  final EdgeInsets? contentPadding;
+  final BoxConstraints? suffixConstraints;
 
   const CommonTextField({
     Key? key,
@@ -29,6 +31,8 @@ class CommonTextField extends StatelessWidget {
     this.maxLines,
     this.hint,
     this.hintStyle,
+    this.contentPadding,
+    this.suffixConstraints,
   }) : super(key: key);
 
   @override
@@ -40,6 +44,8 @@ class CommonTextField extends StatelessWidget {
       onTap: onTap,
       keyboardType: keyboardType,
       decoration: InputDecoration(
+        suffixIconConstraints: suffixConstraints,
+        contentPadding: contentPadding,
         isDense: true,
         // hint: hint != null ? Text(hint!,style: hintStyle,) : const Text(""),
         //labelText: labelText,

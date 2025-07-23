@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:score_hcm/network/response_models/attendance_list_for_approver/attendance_list_for_approver.dart';
+import 'package:score_hcm/network/response_models/attendance_outFencing_listResponse/attendance_outFencing_listResponse.dart';
 import 'package:score_hcm/network/retrofit/ApiEndPoints.dart';
 import 'package:score_hcm/secure_storage.dart';
 import 'package:score_hcm/utils/dialog_helper.dart';
@@ -15,9 +16,12 @@ class AttendanceListForApproverController extends GetxController {
 
   RxList<AttendanceRequestList> attendanceRequestList =
       <AttendanceRequestList>[].obs;
+  RxList<AttendanceOutFencingList> attendanceOutFencingList =
+      <AttendanceOutFencingList>[].obs;
   final RxList<int> selectedRequestIds = <int>[].obs;
 
   AttendanceListForApprover? attendanceListForApprover;
+  AttendanceOutFencingListResponse? attendanceOutFencingListResponse;
 
   TextEditingController multipleReqRejectionReason = TextEditingController();
 
@@ -55,7 +59,6 @@ class AttendanceListForApproverController extends GetxController {
     DialogHelper.showLoading();
 
     try {
-
       final body = jsonEncode({
         "id": selectedRequestIds.join(','),
       });
@@ -87,7 +90,8 @@ class AttendanceListForApproverController extends GetxController {
         SnackbarHelper.showSnackbar(title: "Success", message: message);
         await fetchAttendanceList(showLoader: false); // optional
       } else {
-        SnackbarHelper.showSnackbar(title: "Approval Request Failed", message: message);
+        SnackbarHelper.showSnackbar(
+            title: "Approval Request Failed", message: message);
       }
     } on TimeoutException {
       await _handleError("Request timed out");
@@ -139,10 +143,12 @@ class AttendanceListForApproverController extends GetxController {
       if (status) {
         selectedRequestIds.clear();
         multipleReqRejectionReason.clear();
-        SnackbarHelper.showSnackbar(title: "Success", message: message); // optional
+        SnackbarHelper.showSnackbar(
+            title: "Success", message: message); // optional
         await fetchAttendanceList(showLoader: false); // optional
       } else {
-        SnackbarHelper.showSnackbar(title: "Rejecting Request Failed", message: message);
+        SnackbarHelper.showSnackbar(
+            title: "Rejecting Request Failed", message: message);
       }
     } on TimeoutException {
       await _handleError("Request timed out");
@@ -204,8 +210,54 @@ class AttendanceListForApproverController extends GetxController {
     } on FormatException {
       await _handleError("Invalid server response");
     } catch (e) {
+      await _handleError("Error in fetching attendance list: ${e.toString()}");
+    }
+  }
+
+  Future<void> fetchAttendanceOutFencingList() async {
+    final cookie = await _secureStorage.readSecureData("cookie");
+    if (cookie == null || cookie.isEmpty) {
+      await _handleError("Authentication cookie not found.");
+      return;
+    }
+
+    DialogHelper.showLoading();
+
+    try {
+      final response = await http.get(
+        // TODO apply actual params
+        Uri.parse(ApiUrls.attendanceOutFencingHistory("5291", "2024-01-30")),
+        headers: {"Cookie": cookie},
+      ).timeout(const Duration(seconds: 5));
+
+      DialogHelper.dismissDialog();
+
+      if (response.statusCode != 200) {
+        _handleError(
+            "Failed to fetch attendance out fencing history: HTTP ${response.statusCode}");
+        return;
+      }
+
+      final json = jsonDecode(response.body);
+      final status = json["success"]?.toString() == "true";
+
+      if (status) {
+        attendanceOutFencingListResponse =
+            AttendanceOutFencingListResponse.fromJson(json);
+        attendanceOutFencingList.assignAll(
+            attendanceOutFencingListResponse?.attendanceOutFencingList ?? []);
+      } else {
+        await _handleError("Failed to fetch out fencing record");
+      }
+    } on TimeoutException {
+      await _handleError("Request timed out");
+    } on http.ClientException catch (e) {
+      await _handleError("Network error: ${e.message}");
+    } on FormatException {
+      await _handleError("Invalid server response");
+    } catch (e) {
       await _handleError(
-          "Error in fetching attendance list: $e");
+          "Error in fetching geo_fencing record:: ${e.toString()}");
     }
   }
 
@@ -218,5 +270,4 @@ class AttendanceListForApproverController extends GetxController {
       message: error,
     );
   }
-
 }

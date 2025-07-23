@@ -21,6 +21,8 @@ class LeaveRequestList {
   String? leaveApproveReason;
   int? leaveFromDate;
   String? status;
+
+  @JsonKey(name: 'LeaveType')
   String? leaveType;
   String? leaveRejectReason;
 

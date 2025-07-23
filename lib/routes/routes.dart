@@ -10,4 +10,7 @@ abstract class Routes {
   static const approveAttendance = '/approveAttendance';
   static const approveLeaveList = '/approveLeaveList';
   static const approveLeave = '/approveLeave';
+  static const leaveStatus = '/leaveStatus';
+  static const leaveBalance = '/leaveBalance';
+  static const attendanceHistory = '/attendanceHistory';
 }

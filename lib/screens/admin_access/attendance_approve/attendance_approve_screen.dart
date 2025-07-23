@@ -122,37 +122,32 @@ class AttendanceApproveScreen extends StatelessWidget {
   }
 
   Widget _buildActionButtonWidget() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        _buildButton(
-          "Approve",
-          Colors.green,
-              () {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 4.0,vertical: 2.0),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        children: [
+          Expanded(
+            child: _buildButton(
+              "Reject",
+              Colors.red.shade400,
+                  () {
+                _buildReasonDialogue();
+              },
+            ),
+          ),
+          15.kw,
+          Expanded(
+            child: _buildButton(
+              "Approve",
+              AppColors.Purple,
+                  () {
                 _buildApproveDialogue();
-          },
-        ),
-        15.kw,
-        _buildButton(
-          "Reject",
-          Colors.redAccent,
-              () {
-            _buildReasonDialogue();
-          },
-        ),
-        15.kw,
-        _buildButton(
-          "View History",
-          AppColors.Purple,
-              () {},
-        ),
-        15.kw,
-        _buildButton(
-          "Cancel",
-          AppColors.Purple,
-              () {},
-        ),
-      ],
+              },
+            ),
+          ),
+        ],
+      ),
     );
   }
 

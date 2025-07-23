@@ -34,9 +34,10 @@ class LeaveListForApproverScreen extends StatelessWidget {
           return list.isEmpty
               ? const SizedBox.shrink()
               : BottomAppBar(
-                  color: AppColors.Purple,
-                  elevation: 10,
-                  height: 70,
+                  // color: const Color(0xFFEDE7F6),
+                  color: Colors.transparent,
+                  // elevation: 10,
+                  height: 55,
                   padding: const EdgeInsets.all(5),
                   child: _buildActionButtonWidget(),
                 );
@@ -279,41 +280,48 @@ class LeaveListForApproverScreen extends StatelessWidget {
   }
 
   Widget _buildActionButtonWidget() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        _buildButton(
-          "Approve Selected",
-          Colors.green,
-          () {
-            if (controller.selectedRequestIds.isEmpty) {
-              SnackbarHelper.showSnackbar(
-                title: "No Selection",
-                message: "Please select at least one request to approve.",
-              );
-              return;
-            } else {
-              _buildApproveDialogue(isReason: true);
-            }
-          },
-        ),
-        15.kw,
-        _buildButton(
-          "Reject Selected",
-          Colors.redAccent,
-          () {
-            if (controller.selectedRequestIds.isEmpty) {
-              SnackbarHelper.showSnackbar(
-                title: "No Selection",
-                message: "Please select at least one request to reject.",
-              );
-              return;
-            } else {
-              _buildRejectDialogue();
-            }
-          },
-        ),
-      ],
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 8.0,vertical: 4.0),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        children: [
+          Expanded(
+            child: _buildButton(
+              "Reject Selected",
+              Colors.red.shade400,
+                  () {
+                if (controller.selectedRequestIds.isEmpty) {
+                  SnackbarHelper.showSnackbar(
+                    title: "No Selection",
+                    message: "Please select at least one request to reject.",
+                  );
+                  return;
+                } else {
+                  _buildRejectDialogue();
+                }
+              },
+            ),
+          ),
+          15.kw,
+          Expanded(
+            child: _buildButton(
+              "Approve Selected",
+              AppColors.Purple,
+                  () {
+                if (controller.selectedRequestIds.isEmpty) {
+                  SnackbarHelper.showSnackbar(
+                    title: "No Selection",
+                    message: "Please select at least one request to approve.",
+                  );
+                  return;
+                } else {
+                  _buildApproveDialogue(isReason: true);
+                }
+              },
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -509,6 +517,7 @@ class LeaveListForApproverScreen extends StatelessWidget {
     return ElevatedButton(
       onPressed: onTap,
       style: ElevatedButton.styleFrom(
+          fixedSize: const Size(170, 25),
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
           backgroundColor: color,
           shape:

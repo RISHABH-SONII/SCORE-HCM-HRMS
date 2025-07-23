@@ -100,6 +100,15 @@ class CustomDrawer extends StatelessWidget {
                             _buildDrawerItem(Icons.assignment, 'Approve leave', () {
                               Get.toNamed(Routes.approveLeaveList);
                             }),
+                            _buildDrawerItem(Icons.assignment, 'Leave status', () {
+                              Get.toNamed(Routes.leaveStatus);
+                            }),
+                            _buildDrawerItem(Icons.assignment, 'Leave balance', () {
+                              Get.toNamed(Routes.leaveBalance);
+                            }),
+                            _buildDrawerItem(Icons.assignment, 'Attendance history', () {
+                              Get.toNamed(Routes.attendanceHistory);
+                            }),
 
                             _buildDrawerItem(Icons.logout, 'LogOut', () async {
 

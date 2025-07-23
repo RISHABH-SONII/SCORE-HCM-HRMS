@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 import 'package:score_hcm/network/response_models/view_leave_status_list_response/view_leave_status_list_response.dart';
 import 'package:score_hcm/network/retrofit/ApiEndPoints.dart';
 import 'package:score_hcm/secure_storage.dart';
@@ -25,7 +26,7 @@ class ViewLeaveStatusListController extends GetxController{
 
   Future<void> fetchLeaveStatusList() async{
     final cookie = await _secureStorage.readSecureData("cookie");
-    if(cookie != null || cookie.isEmpty){
+    if(cookie == null || cookie.isEmpty){
       _handleError("Authentication cookie not found");
     }
 
@@ -41,15 +42,16 @@ class ViewLeaveStatusListController extends GetxController{
 
       DialogHelper.dismissDialog();
 
-      if(response.statusCode == 200){
-        leaveStatusListResponse = LeaveStatusListResponse.fromJson(json.decode(response.body));
-        if(leaveStatusListResponse != null && leaveStatusListResponse!.success == true){
-          leaveStatusList.assignAll(leaveStatusListResponse?.leaveRequestList ?? []);
-        }
-      }else{
-        _handleError("Failed to load leave status data: HTTP ${response.statusCode}");
+      if(response.statusCode != 200){
+        _handleError("Failed to fetch leave status: HTTP ${response.statusCode}");
         return;
       }
+
+      leaveStatusListResponse = LeaveStatusListResponse.fromJson(json.decode(response.body));
+      if(leaveStatusListResponse != null && leaveStatusListResponse!.success == true){
+        leaveStatusList.assignAll(leaveStatusListResponse?.leaveRequestList ?? []);
+      }
+
     }on TimeoutException{
       await _handleError("Request timed out");
     }on http.ClientException catch(e){
@@ -66,5 +68,15 @@ class ViewLeaveStatusListController extends GetxController{
       DialogHelper.dismissDialog();
     }
     SnackbarHelper.showSnackbar(title: "Failed", message: error);
+  }
+
+  String formatDate(String? timestamp) {
+    if (timestamp == null) return '-';
+    try {
+      final date = DateTime.fromMillisecondsSinceEpoch(int.parse(timestamp));
+      return DateFormat('dd MMM yyyy').format(date);
+    } catch (e) {
+      return '-';
+    }
   }
 }

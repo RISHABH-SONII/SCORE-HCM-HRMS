@@ -19,6 +19,12 @@ import 'package:score_hcm/screens/home_screen/binding/home_binding.dart';
 import 'package:score_hcm/screens/home_screen/view/home_view.dart';
 import 'package:score_hcm/screens/log_in_screen/binding/login_binding.dart';
 import 'package:score_hcm/screens/log_in_screen/view/login_screen.dart';
+import 'package:score_hcm/screens/view_attendance_history_list/view_attendance_history_list_binding.dart';
+import 'package:score_hcm/screens/view_attendance_history_list/view_attendance_history_list_screen.dart';
+import 'package:score_hcm/screens/view_leave_balance_list/view_leave_balance_list_binding.dart';
+import 'package:score_hcm/screens/view_leave_balance_list/view_leave_balance_list_screen.dart';
+import 'package:score_hcm/screens/view_leave_status_list/view_leave_status_list_binding.dart';
+import 'package:score_hcm/screens/view_leave_status_list/view_leave_status_list_screen.dart';
 
 
 
@@ -37,6 +43,8 @@ abstract class AppPages {
     GetPage(name: Routes.approveAttendance, page: () => AttendanceApproveScreen(), binding: AttendanceApproverBinding()),
     GetPage(name: Routes.approveLeaveList, page: () => LeaveListForApproverScreen(), binding: LeaveListForApproverBinding()),
     GetPage(name: Routes.approveLeave, page: () => LeaveApproveScreen(), binding: LeaveApproveBinding()),
-    // GetPage(name: Routes.viewLeaveStatusList, page: () => ViewLeaveStatusScreen(), binding: ViewLeaveStatusBinding()),
+    GetPage(name: Routes.leaveStatus, page: () => ViewLeaveStatusScreen(), binding: ViewLeaveStatusBinding()),
+    GetPage(name: Routes.leaveBalance, page: () => ViewLeaveBalanceListScreen(), binding: ViewLeaveBalanceListBinding()),
+    GetPage(name: Routes.attendanceHistory, page: () => ViewAttendanceHistoryListScreen(), binding: ViewAttendanceHistoryListBinding()),
   ];
 }

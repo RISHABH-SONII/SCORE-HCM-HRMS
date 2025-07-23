@@ -61,6 +61,20 @@ class LeaveApproveScreen extends StatelessWidget {
                 readOnly: true,
               ),
               16.kh,
+              Text("Leave Type :", style: AppFonts.Inter.copyWith()),
+              5.kh,
+              CommonTextField(
+                controller: controller.leaveTypeController,
+                readOnly: true,
+              ),
+              16.kh,
+              Text("Leave Applied Date :", style: AppFonts.Inter.copyWith()),
+              5.kh,
+              CommonTextField(
+                controller: controller.appliedDateController,
+                readOnly: true,
+              ),
+              16.kh,
               // From Date
               Text("Leave From :", style: AppFonts.Inter.copyWith()),
               5.kh,
@@ -114,37 +128,32 @@ class LeaveApproveScreen extends StatelessWidget {
   }
 
   Widget _buildActionButtonWidget() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        _buildButton(
-          "Approve",
-          Colors.green,
-          () {
-            _buildApproveDialogue(isReason: true);
-          },
-        ),
-        15.kw,
-        _buildButton(
-          "Reject",
-          Colors.redAccent,
-          () {
-            _buildRejectDialogue();
-          },
-        ),
-        15.kw,
-        _buildButton(
-          "View History",
-          AppColors.Purple,
-          () {},
-        ),
-        15.kw,
-        _buildButton(
-          "Cancel",
-          AppColors.Purple,
-          () {},
-        ),
-      ],
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 4.0,vertical: 2.0),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        children: [
+          Expanded(
+            child: _buildButton(
+              "Reject",
+              Colors.red.shade400,
+                  () {
+                _buildRejectDialogue();
+              },
+            ),
+          ),
+          15.kw,
+          Expanded(
+            child: _buildButton(
+              "Approve",
+              AppColors.Purple,
+                  () {
+                _buildApproveDialogue(isReason: true);
+              },
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -233,7 +242,7 @@ class LeaveApproveScreen extends StatelessWidget {
       actions: [
         TextButton(
           onPressed: () {
-            // controller.approveAttendanceRequest(controller.reqId.toString());
+            controller.approveLeaveRequest(controller.leaveRequestIdController.text.toString());
             Get.back();
           },
           child: Container(
@@ -319,7 +328,7 @@ class LeaveApproveScreen extends StatelessWidget {
       actions: [
         TextButton(
           onPressed: () {
-            // controller.rejectAttendanceRequest(controller.reqId.value);
+            controller.rejectLeaveRequest(controller.leaveRequestIdController.text.toString());
             Get.back();
           },
           child: Container(

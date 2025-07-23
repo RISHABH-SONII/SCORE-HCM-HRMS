@@ -21,6 +21,8 @@ class ApiUrls {
       "$baseUrl/company/registerFacialId.html";
   static const String viewLeaveStatusAndroid =
       "$baseUrl/company/viewLeaveStatusAndroid.html";
+  static const String showLeaveBalanceAndroid =
+      "$baseUrl/company/showLeaveBalanceAndroid.html";
 
   //admin access api's
   static const String attendanceListForApprover =
@@ -32,23 +34,32 @@ class ApiUrls {
   static const String rejectMultipleAttendanceRequestAndroid =
       "$baseUrl/company/rejectMultipleAttendanceRequestAndroid.html";
 
+  static const String approveMultipleLeaveRequest =
+      "$baseUrl/company/approveMultipleLeaveRequestAndroid.html";
 
-  static const String approveMultipleLeaveRequest = "$baseUrl/company/approveMultipleLeaveRequestAndroid.html";
-  // static const String rejectLeaveRequestAndroid =
-  //     "$baseUrl/company/rejectLeaveRequestAndroid.html";
+  static const String rejectLeaveRequestAndroid =
+      "$baseUrl/company/rejectLeaveRequestAndroid.html";
+
   static const String rejectMultipleLeaveRequestAndroid =
       "$baseUrl/company/rejectMultipleLeaveRequestAndroid.html";
-
 
   // Dynamic URLs
   static String login(String username, String password, String companyCode) =>
       "$baseUrl/login.html?uname=$username&pwd=$password&loginCompanycode=$companyCode";
 
-  static String approveAttendanceRequestAndroid(String id) => "$baseUrl/company/approveAttendanceRequestAndroid.html?id=$id";
+  static String approveAttendanceRequestAndroid(String id) =>
+      "$baseUrl/company/approveAttendanceRequestAndroid.html?id=$id";
 
-  static String getLeaveRequestListAndroid(int employeeId) => "$baseUrl/company/getLeaveRequestListAndroid.html?employeeId=$employeeId";
+  static String approveLeaveRequestAndroid(String leaveId, String reason) =>
+      "$baseUrl/company/approveLeaveRequestAndroid.html?leaveId=$leaveId&reason=$reason";
 
-  // static String approveLeaveRequestAndroid(String leaveId,String reason) => "$baseUrl/company/approveAttendanceRequestAndroid.html?leaveId=$leaveId&reason=$reason";
+  static String getLeaveRequestListAndroid(int employeeId) =>
+      "$baseUrl/company/getLeaveRequestListAndroid.html?employeeId=$employeeId";
 
+  static String attendnaceHistoryAndroid(String fromDate, String toDate) =>
+      "$baseUrl/company/attendnaceHistoryAndroid.html?fromDate=$fromDate&toDate=$toDate";
 
+  static String attendanceOutFencingHistory(String employeeId, String date) =>
+      "$baseUrl/company/attendanceOutFencingHistoryAndroid.html?employeeId=$employeeId&date=$date";
+// static String approveLeaveRequestAndroid(String leaveId,String reason) => "$baseUrl/company/approveAttendanceRequestAndroid.html?leaveId=$leaveId&reason=$reason";
 }

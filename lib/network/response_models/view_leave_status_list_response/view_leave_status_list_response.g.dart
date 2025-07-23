@@ -29,7 +29,7 @@ LeaveRequestList _$LeaveRequestListFromJson(Map<String, dynamic> json) =>
       leaveApproveReason: json['leaveApproveReason'] as String?,
       leaveFromDate: (json['leaveFromDate'] as num?)?.toInt(),
       status: json['status'] as String?,
-      leaveType: json['leaveType'] as String?,
+      leaveType: json['LeaveType'] as String?,
       leaveRejectReason: json['leaveRejectReason'] as String?,
     );
 
@@ -40,6 +40,6 @@ Map<String, dynamic> _$LeaveRequestListToJson(LeaveRequestList instance) =>
       'leaveApproveReason': instance.leaveApproveReason,
       'leaveFromDate': instance.leaveFromDate,
       'status': instance.status,
-      'leaveType': instance.leaveType,
+      'LeaveType': instance.leaveType,
       'leaveRejectReason': instance.leaveRejectReason,
     };
