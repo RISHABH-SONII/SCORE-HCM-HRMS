@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:score_hcm/network/location/location_controller.dart';
 import 'package:score_hcm/screens/log_in_screen/controller/time_controller.dart';
+import 'package:score_hcm/secure_storage.dart';
 import 'package:score_hcm/utils/appColors.dart';
 import 'package:score_hcm/utils/appfonts.dart';
 import 'package:score_hcm/widgets/custom_drawer.dart';
@@ -15,10 +16,11 @@ class HomeView extends StatelessWidget {
   HomeView({super.key});
 
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
-  final HomeController homeController = Get.put(HomeController(),permanent: true);
+  final HomeController homeController =
+      Get.put(HomeController(), permanent: true);
   final LocationController locationController = Get.put(LocationController());
   final TimeController timeController = Get.put(TimeController());
-
+  
   @override
   Widget build(BuildContext context) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -91,132 +93,147 @@ class HomeView extends StatelessWidget {
                     ),
                     Container(
                       padding:
-                          const EdgeInsets.only(top: 12, left: 12, bottom: 12),
+                          const EdgeInsets.only(top: 12, left: 12, bottom: 12,right: 12),
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(8),
                         border: Border.all(color: const Color(0xff6540C3)),
                       ),
-                      child: Row(
-                        //  mainAxisAlignment: MainAxisAlignment.end,
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                      child: Column(
                         children: [
-                          Column(
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const Text(
-                                "Punch In : 00:20",
-                                style: TextStyle(fontSize: 13),
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  const Text(
+                                    "Punch In : 00:20",
+                                    style: TextStyle(fontSize: 13),
+                                  ),
+                                  const SizedBox(
+                                    height: 10,
+                                  ),
+                                  Obx(
+                                    () => Text(
+                                      "Punch Out : ${homeController.punchOutTime.value.isNotEmpty == true ? homeController.punchOutTime.value : 'N/A'}",
+                                      style: const TextStyle(fontSize: 13),
+                                    ),
+                                  ),
+                                  const SizedBox(
+                                    height: 10,
+                                  ),
+                                  Text(
+                                    "Punch Out : ${DateFormat('dd-MM-yyyy').format(DateTime.now())}",
+                                    style: const TextStyle(fontSize: 13),
+                                  )
+                                ],
                               ),
                               const SizedBox(
-                                height: 10,
+                                width: 10,
                               ),
-                              Obx(
-                                () => Text(
-                                  "Punch Out : ${homeController.punchOutTime.value.isNotEmpty == true ? homeController.punchOutTime.value : 'N/A'}",
-                                  style: const TextStyle(fontSize: 13),
+                              Expanded(
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Obx(
+                                      () =>
+                                          Text("Name : ${homeController.empName}"),
+                                    ),
+                                    const SizedBox(
+                                      height: 10,
+                                    ),
+                                    Obx(
+                                      () => Text(
+                                          "Emp Code : ${homeController.empCode}"),
+                                    ),
+                                  ],
                                 ),
                               ),
-                              const SizedBox(
-                                height: 10,
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    empProfileImage,
+                                    const SizedBox(
+                                      height: 10,
+                                    ),
+                                    // Row(
+                                    //   mainAxisAlignment: MainAxisAlignment.center,
+                                    //   children: [
+                                    //     GestureDetector(
+                                    //       onTap: () async {
+                                    //         await homeController
+                                    //             .enrollPerson(context);
+                                    //       },
+                                    //       child: Image.asset(
+                                    //         "assets/images/screener.png",
+                                    //         width: 17,
+                                    //       ),
+                                    //     ),
+                                    //     const SizedBox(
+                                    //       width: 20,
+                                    //     ),
+                                    //     Image.asset(
+                                    //       "assets/images/thum.png",
+                                    //       width: 17,
+                                    //     ),
+                                    //   ],
+                                    // ),
+                                  ],
+                                ),
                               ),
-                              Text(
-                                "Punch Out : ${DateFormat('dd-MM-yyyy').format(DateTime.now())}",
-                                style: const TextStyle(fontSize: 13),
-                              )
                             ],
                           ),
                           const SizedBox(
-                            width: 10,
+                            height: 10,
                           ),
-                          Expanded(
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Obx(
-                                  () =>
-                                      Text("Name : ${homeController.empName}"),
-                                ),
-                                const SizedBox(
-                                  height: 10,
-                                ),
-                                Obx(
-                                  () => Text(
-                                      "Emp Code : ${homeController.empCode}"),
-                                ),
-                                const SizedBox(
-                                  height: 10,
-                                ),
-                                Visibility(
-                                  visible:
-                                      homeController.isAttendanceMode.value,
-                                  child: Container(
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 5, vertical: 0),
-                                    height: 29.27,
-                                    // Set the specified height
-                                    decoration: BoxDecoration(
-                                      gradient: const LinearGradient(
-                                        colors: [
-                                          Color(0xFF6540C3),
-                                          Color(0xFF3E30A2)
-                                        ], // Gradient colors
-                                        begin: Alignment.centerLeft,
-                                        end: Alignment.centerRight,
-                                      ),
-                                      borderRadius: BorderRadius.circular(25),
-                                    ),
-                                    child: Center(
-                                      child: GestureDetector(
-                                        onTap: () {
-                                          homeController.markAttendance();
-                                        },
-                                        child: const Text(
-                                          "Mark Attendance",
-                                          style: TextStyle(
-                                              fontSize: 11,
-                                              color: Colors.white),
-                                        ),
-                                      ),
-                                    ),
+                          Obx(
+                                () {
+                              return homeController.isAttendanceMode.value
+                                  ? Container(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 2.5, vertical: 0),
+                                height: 29.27,
+                                width: double.infinity,
+                                // Set the specified height
+                                decoration: BoxDecoration(
+                                  gradient: const LinearGradient(
+                                    colors: [
+                                      Color(0xFF6540C3),
+                                      Color(0xFF3E30A2)
+                                    ], // Gradient colors
+                                    begin: Alignment.centerLeft,
+                                    end: Alignment.centerRight,
                                   ),
-                                )
-                              ],
-                            ),
-                          ),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              children: [
-                                empProfileImage,
-                                const SizedBox(
-                                  height: 10,
+                                  borderRadius:
+                                  BorderRadius.circular(5),
                                 ),
-                                Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    GestureDetector(
-                                      onTap: () async {
+                                child: Center(
+                                  child: GestureDetector(
+                                    onTap: () async{
+                                      if(homeController.isFaceIdApplicable.value){
                                         await homeController
                                             .enrollPerson(context);
-                                      },
-                                      child: Image.asset(
-                                        "assets/images/screener.png",
-                                        width: 17,
-                                      ),
+                                      }
+                                      else{
+                                        homeController
+                                            .markAttendance();
+                                      }
+                                    },
+                                    child: const Text(
+                                      "Mark Attendance",
+                                      style: TextStyle(
+                                          fontSize: 12,
+                                          color: Colors.white),
                                     ),
-                                    const SizedBox(
-                                      width: 20,
-                                    ),
-                                    Image.asset(
-                                      "assets/images/thum.png",
-                                      width: 17,
-                                    ),
-                                  ],
-                                )
-                              ],
-                            ),
+                                  ),
+                                ),
+                              )
+                                  : const SizedBox.shrink();
+                            },
                           ),
                         ],
                       ),
@@ -1163,7 +1180,8 @@ class HomeView extends StatelessWidget {
                       contentPadding: EdgeInsets.zero,
                       titlePadding: EdgeInsets.zero,
                       title: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 10),
                         width: double.infinity,
                         decoration: BoxDecoration(
                           borderRadius: const BorderRadius.only(
@@ -1171,16 +1189,18 @@ class HomeView extends StatelessWidget {
                             topRight: Radius.circular(20),
                           ),
                           color: homeController.faceStatus.value == 'success'
-                              ? homeController.attendanceStatus.value == "success"
-                              ? AppColors.Purple
-                              : Colors.red
+                              ? homeController.attendanceStatus.value ==
+                                      "success"
+                                  ? AppColors.Purple
+                                  : Colors.red
                               : Colors.red,
                         ),
                         child: Text(
                           homeController.faceStatus.value == 'success'
-                              ? homeController.attendanceStatus.value == "success"
-                              ? "Attendance Logged"
-                              : "Logging Failed"
+                              ? homeController.attendanceStatus.value ==
+                                      "true"
+                                  ? "Attendance Logged"
+                                  : "Attendance Failed"
                               : "Face Mismatch",
                           style: const TextStyle(
                             color: Colors.white,
@@ -1195,11 +1215,14 @@ class HomeView extends StatelessWidget {
                         width: double.infinity,
                         child: Text(
                           homeController.faceStatus.value == 'success'
-                              ? (homeController.attendanceMessage.value != null &&
-                              homeController.attendanceMessage.value != "null" &&
-                              homeController.attendanceMessage.value.isNotEmpty)
-                              ? homeController.attendanceMessage.value
-                              : "Attendance logging failed"
+                              ? (homeController.attendanceMessage.value !=
+                                          null &&
+                                      homeController.attendanceMessage.value !=
+                                          "null" &&
+                                      homeController
+                                          .attendanceMessage.value.isNotEmpty)
+                                  ? homeController.attendanceMessage.value
+                                  : "Attendance logging failed"
                               : "Face not recognized.",
                           style: const TextStyle(
                             color: Colors.black,

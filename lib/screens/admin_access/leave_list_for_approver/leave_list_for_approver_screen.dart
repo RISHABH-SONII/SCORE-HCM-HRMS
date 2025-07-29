@@ -14,7 +14,6 @@ class LeaveListForApproverScreen extends StatelessWidget {
 
   final LeaveListForApproverController controller =
       Get.put(LeaveListForApproverController());
-  final SecureStorage _secureStorage = SecureStorage();
 
   @override
   Widget build(BuildContext context) {
@@ -34,9 +33,7 @@ class LeaveListForApproverScreen extends StatelessWidget {
           return list.isEmpty
               ? const SizedBox.shrink()
               : BottomAppBar(
-                  // color: const Color(0xFFEDE7F6),
                   color: Colors.transparent,
-                  // elevation: 10,
                   height: 55,
                   padding: const EdgeInsets.all(5),
                   child: _buildActionButtonWidget(),
@@ -82,12 +79,25 @@ class LeaveListForApproverScreen extends StatelessWidget {
                           height: 25,
                           width: 3,
                           child:
+                          VerticalDivider(color: AppColors.grey, width: 1),
+                        ),
+                        const Expanded(
+                            flex: 3,
+                            child: Center(
+                                child: Text("Date",
+                                    style: TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.bold)))),
+                        const SizedBox(
+                          height: 25,
+                          width: 3,
+                          child:
                               VerticalDivider(color: AppColors.grey, width: 1),
                         ),
                         const Expanded(
-                            flex: 5,
+                            flex: 4,
                             child: Center(
-                                child: Text("Employee Name",
+                                child: Text("Emp Name",
                                     style: TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.bold)))),
@@ -182,7 +192,20 @@ class LeaveListForApproverScreen extends StatelessWidget {
                                         color: AppColors.grey, width: 1),
                                   ),
                                   Expanded(
-                                      flex: 5,
+                                      flex: 3,
+                                      child: Text(
+                                        controller.formatDate(leaveApplyDate.toString()),
+                                        textAlign: TextAlign.center,
+                                        style: const TextStyle(fontSize: 10),
+                                      )),
+                                  const SizedBox(
+                                    height: 25,
+                                    width: 3,
+                                    child: VerticalDivider(
+                                        color: AppColors.grey, width: 1),
+                                  ),
+                                  Expanded(
+                                      flex: 4,
                                       child: Text(
                                         employeeName,
                                         textAlign: TextAlign.center,

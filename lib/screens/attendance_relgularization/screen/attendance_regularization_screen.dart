@@ -81,7 +81,7 @@ class AttendanceRegularizationScreen extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    'Select Leave Reason',
+                    'Select Reason',
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
@@ -349,7 +349,7 @@ class AttendanceRegularizationScreen extends StatelessWidget {
       children: [
         ElevatedButton(
           onPressed: () {
-            controller.validateAndSubmitLeaveRequest();
+            controller.validateAndSubmitAttendanceRequest();
           },
           style: ElevatedButton.styleFrom(backgroundColor: AppColors.Purple),
           child: Text("Submit",
@@ -378,7 +378,7 @@ class AttendanceRegularizationScreen extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  'Select Leave Approver',
+                  'Select Approver',
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.bold,

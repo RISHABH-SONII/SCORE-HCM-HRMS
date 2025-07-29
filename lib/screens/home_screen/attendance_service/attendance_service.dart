@@ -44,6 +44,7 @@ class AttendanceService {
         body: jsonEncode(body),
       ).timeout(const Duration(seconds: 5));
 
+      DialogHelper.dismissDialog();
       // Handle response
       await _handleResponse(response);
 

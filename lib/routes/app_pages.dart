@@ -1,6 +1,12 @@
 import 'package:get/get.dart';
+import 'package:score_hcm/screens/admin_access/approve_attendance_change_time/request/approve_attendance_change_time_binding.dart';
+import 'package:score_hcm/screens/admin_access/approve_attendance_change_time/request/approve_attendance_change_time_screen.dart';
+import 'package:score_hcm/screens/admin_access/approve_attendance_change_time/requestList/approve_attendance_change_time_list_binding.dart';
+import 'package:score_hcm/screens/admin_access/approve_attendance_change_time/requestList/approve_attendance_change_time_list_screen.dart';
 import 'package:score_hcm/screens/admin_access/attendance_approve/attendance_approve_screen.dart';
 import 'package:score_hcm/screens/admin_access/attendance_approve/attendance_approver_binding.dart';
+import 'package:score_hcm/screens/admin_access/attendance_approve/outfencing_record/outfencing_record_binding.dart';
+import 'package:score_hcm/screens/admin_access/attendance_approve/outfencing_record/outfencing_record_screen.dart';
 import 'package:score_hcm/screens/admin_access/attendance_list_for_approver/attendance_list_for_approver_binding.dart';
 import 'package:score_hcm/screens/admin_access/attendance_list_for_approver/attendance_list_for_approver_screen.dart';
 import 'package:score_hcm/screens/admin_access/leave_approve/leave_approve_binding.dart';
@@ -39,8 +45,11 @@ abstract class AppPages {
     GetPage(name: Routes.applyLeave, page: () => ApplyLeaveScreen(), binding: ApplyLeaveBinding()),
     GetPage(name: Routes.attendanceRegularization, page: () => AttendanceRegularizationScreen(), binding: AttendanceRegularizationBinding()),
     GetPage(name: Routes.changeInTimeOutTime, page: () => ChangeInTimeOutTimeScreen(), binding: ChangeInTimeOutTimeBinding()),
+    GetPage(name: Routes.approveAttendanceChangeRequestList, page: () => ApproveAttendanceChangeTimeListScreen(), binding: ApproveAttendanceChangeTimeListBinding()),
+    GetPage(name: Routes.approveAttendanceChangeRequest, page: () => ApproveAttendanceChangeTimeScreen(), binding: ApproveAttendanceChangeTimeBinding()),
     GetPage(name: Routes.approveAttendanceList, page: () => AttendanceListForApproverScreen(), binding: AttendanceListForApproverBinding()),
     GetPage(name: Routes.approveAttendance, page: () => AttendanceApproveScreen(), binding: AttendanceApproverBinding()),
+    GetPage(name: Routes.outFencingRecord, page: () => OutFencingRecordScreen(), binding: OutFencingRecordBinding()),
     GetPage(name: Routes.approveLeaveList, page: () => LeaveListForApproverScreen(), binding: LeaveListForApproverBinding()),
     GetPage(name: Routes.approveLeave, page: () => LeaveApproveScreen(), binding: LeaveApproveBinding()),
     GetPage(name: Routes.leaveStatus, page: () => ViewLeaveStatusScreen(), binding: ViewLeaveStatusBinding()),

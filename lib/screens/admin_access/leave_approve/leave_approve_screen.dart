@@ -33,24 +33,10 @@ class LeaveApproveScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text("Request Id :", style: AppFonts.Inter.copyWith()),
-              5.kh,
-              CommonTextField(
-                controller: controller.leaveRequestIdController,
-                readOnly: true,
-              ),
-              16.kh,
               Text("Employee Name :", style: AppFonts.Inter.copyWith()),
               5.kh,
               CommonTextField(
                 controller: controller.employeeNameController,
-                readOnly: true,
-              ),
-              16.kh,
-              Text("Employee Id :", style: AppFonts.Inter.copyWith()),
-              5.kh,
-              CommonTextField(
-                controller: controller.employeeIdController,
                 readOnly: true,
               ),
               16.kh,
@@ -72,6 +58,13 @@ class LeaveApproveScreen extends StatelessWidget {
               5.kh,
               CommonTextField(
                 controller: controller.appliedDateController,
+                readOnly: true,
+              ),
+              16.kh,
+              const Text('CompOffAgainst Date:'),
+              5.kh,
+              CommonTextField(
+                controller: controller.compOffDateController,
                 readOnly: true,
               ),
               16.kh,
@@ -101,6 +94,7 @@ class LeaveApproveScreen extends StatelessWidget {
               _buildNormalTextFields(
                   "Leave Description :", controller.descriptionController,
                   maxLines: 6),
+
               25.kh,
               _buildActionButtonWidget(),
             ],

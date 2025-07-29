@@ -183,10 +183,10 @@ class ChangeInTimeOutTimeController extends GetxController{
     }
 
     // All validations passed
-    submitLeaveRequest();
+    submitRequest();
   }
 
-  Future<void> submitLeaveRequest() async {
+  Future<void> submitRequest() async {
     print("id :: ${id.value}");
     print("fromDate :: ${fromDateController.text}");
     print("toDate :: ${toDateController.text}");
@@ -211,8 +211,8 @@ class ChangeInTimeOutTimeController extends GetxController{
       "Todate":toDateController.text,
       "Intime":inTimeController.text,
       "Outtime":outTimeController.text,
-      "Decscription":descriptionController.text,
-      "Reason":selectedReason.value
+      "Reason":selectedReason.value,
+      "Decscription":descriptionController.text
     });
 
     print("request body for regularization api ::: ${body}");

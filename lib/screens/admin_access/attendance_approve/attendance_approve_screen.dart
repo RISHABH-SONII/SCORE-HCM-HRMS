@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
+import 'package:score_hcm/routes/app_pages.dart';
 import 'package:score_hcm/screens/admin_access/attendance_approve/attendance_approve_controller.dart';
 import 'package:score_hcm/utils/appColors.dart';
 import 'package:score_hcm/utils/app_extensions.dart';
@@ -34,13 +36,13 @@ class AttendanceApproveScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text("Request Id :", style: AppFonts.Inter.copyWith()),
-              5.kh,
-              CommonTextField(
-                controller: controller.temporaryController,
-                readOnly: true,
-              ),
-              16.kh,
+              // Text("Request Id :", style: AppFonts.Inter.copyWith()),
+              // 5.kh,
+              // CommonTextField(
+              //   controller: controller.temporaryController,
+              //   readOnly: true,
+              // ),
+              // 16.kh,
               Text("Employee Name :", style: AppFonts.Inter.copyWith()),
               5.kh,
               CommonTextField(
@@ -48,13 +50,13 @@ class AttendanceApproveScreen extends StatelessWidget {
                 readOnly: true,
               ),
               16.kh,
-              Text("Employee Id :", style: AppFonts.Inter.copyWith()),
-              5.kh,
-              CommonTextField(
-                controller: controller.employeeIdController,
-                readOnly: true,
-              ),
-              16.kh,
+              // Text("Employee Id :", style: AppFonts.Inter.copyWith()),
+              // 5.kh,
+              // CommonTextField(
+              //   controller: controller.employeeIdController,
+              //   readOnly: true,
+              // ),
+              // 16.kh,
               Text("Employee No :", style: AppFonts.Inter.copyWith()),
               5.kh,
               CommonTextField(
@@ -136,13 +138,39 @@ class AttendanceApproveScreen extends StatelessWidget {
               },
             ),
           ),
-          15.kw,
+          6.kw,
           Expanded(
             child: _buildButton(
               "Approve",
-              AppColors.Purple,
+              AppColors.teal,
                   () {
                 _buildApproveDialogue();
+              },
+            ),
+          ),
+          6.kw,
+          Expanded(
+            child: _buildButton(
+              "View History",
+              AppColors.blue,
+                  () {
+                    int timestamp = int.tryParse(controller.fetchedJson["date"]) ?? 0;
+                    DateTime date = DateTime.fromMillisecondsSinceEpoch(timestamp);
+                    String formattedDate = DateFormat('yyyy-MM-dd').format(date);
+                Get.toNamed(Routes.outFencingRecord,arguments: {
+                  "outFencingEmpId":controller.employeeIdController.text,
+                  "outFencingDate":formattedDate,
+                });
+              },
+            ),
+          ),
+          6.kw,
+          Expanded(
+            child: _buildButton(
+              "Cancel",
+              AppColors.Purple,
+                  () {
+                controller.valueReducer();
               },
             ),
           ),
@@ -155,13 +183,13 @@ class AttendanceApproveScreen extends StatelessWidget {
     return ElevatedButton(
       onPressed: onTap,
       style: ElevatedButton.styleFrom(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+          padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 5),
           backgroundColor: color,
           shape:
           RoundedRectangleBorder(borderRadius: BorderRadius.circular(5))),
       child: Text(label,
           style: AppFonts.Inter.copyWith(
-              fontSize: 12, fontWeight: FontWeight.w700, color: Colors.white)),
+              fontSize: 10, fontWeight: FontWeight.w700, color: Colors.white)),
     );
   }
 
@@ -204,7 +232,7 @@ class AttendanceApproveScreen extends StatelessWidget {
           actions: [
             TextButton(
               onPressed: () {
-                controller.approveAttendanceRequest(controller.reqId.toString());
+                controller.approveAttendanceRequest(controller.reqId.value.toString());
                 Get.back();
               },
               child: Container(

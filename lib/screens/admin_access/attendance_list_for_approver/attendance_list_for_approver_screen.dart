@@ -35,9 +35,8 @@ class AttendanceListForApproverScreen extends StatelessWidget {
           return list.isEmpty
               ? const SizedBox.shrink()
               : BottomAppBar(
-                  color: AppColors.Purple,
-                  elevation: 10,
-                  height: 70,
+                  color: Colors.transparent,
+                  height: 55,
                   padding: const EdgeInsets.all(5),
                   child: _buildActionButtonWidget(),
                 );
@@ -82,6 +81,19 @@ class AttendanceListForApproverScreen extends StatelessWidget {
                           height: 25,
                           width: 3,
                           child:
+                          VerticalDivider(color: AppColors.grey, width: 1),
+                        ),
+                        const Expanded(
+                            flex: 3,
+                            child: Center(
+                                child: Text("Date",
+                                    style: TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.bold)))),
+                        const SizedBox(
+                          height: 25,
+                          width: 3,
+                          child:
                               VerticalDivider(color: AppColors.grey, width: 1),
                         ),
                         const Expanded(
@@ -101,19 +113,6 @@ class AttendanceListForApproverScreen extends StatelessWidget {
                             flex: 4,
                             child: Center(
                                 child: Text("Employee No",
-                                    style: TextStyle(
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.bold)))),
-                        const SizedBox(
-                          height: 25,
-                          width: 5,
-                          child:
-                              VerticalDivider(color: AppColors.grey, width: 1),
-                        ),
-                        const Expanded(
-                            flex: 2,
-                            child: Center(
-                                child: Text("Type",
                                     style: TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.bold)))),
@@ -183,6 +182,19 @@ class AttendanceListForApproverScreen extends StatelessWidget {
                                         color: AppColors.grey, width: 1),
                                   ),
                                   Expanded(
+                                      flex: 3,
+                                      child: Text(
+                                      controller.formatDate(date.toString()),
+                                        textAlign: TextAlign.center,
+                                        style: const TextStyle(fontSize: 10),
+                                      )),
+                                  const SizedBox(
+                                    height: 25,
+                                    width: 3,
+                                    child: VerticalDivider(
+                                        color: AppColors.grey, width: 1),
+                                  ),
+                                  Expanded(
                                       flex: 5,
                                       child: Text(
                                         employeeName,
@@ -208,24 +220,10 @@ class AttendanceListForApproverScreen extends StatelessWidget {
                                     child: VerticalDivider(
                                         color: AppColors.grey, width: 1),
                                   ),
-                                  const Expanded(
-                                      flex: 2,
-                                      child: Text(
-                                        "Full",
-                                        textAlign: TextAlign.center,
-                                        style: const TextStyle(fontSize: 10),
-                                      )),
-                                  const SizedBox(
-                                    height: 25,
-                                    width: 5,
-                                    child: VerticalDivider(
-                                        color: AppColors.grey, width: 1),
-                                  ),
                                   Expanded(
                                     flex: 2,
                                     child: TextButton(
                                       onPressed: () async {
-                                        await controller.fetchAttendanceOutFencingList();
                                         Get.toNamed(Routes.approveAttendance,arguments: {
                                           "requestId":reqId.toString(),
                                           "reason":reason,
@@ -236,7 +234,8 @@ class AttendanceListForApproverScreen extends StatelessWidget {
                                           "employeeNo":employeeNo,
                                           "employeeId":employeeId.toString(),
                                           "date":date.toString(),
-                                          "outFencingRecord":controller.attendanceOutFencingList,
+                                          "outFencingEmpId":employeeId.toString(),
+                                          "outFencingDate":date.toString(),
                                         });
                                       },
                                       child: const Text(
@@ -269,41 +268,48 @@ class AttendanceListForApproverScreen extends StatelessWidget {
   }
 
   Widget _buildActionButtonWidget() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        _buildButton(
-          "Approve Selected",
-          Colors.green,
-          () {
-            if (controller.selectedRequestIds.isEmpty) {
-              SnackbarHelper.showSnackbar(
-                title: "No Selection",
-                message: "Please select at least one request to approve.",
-              );
-              return;
-            } else {
-              _buildApproveDialogue();
-            }
-          },
-        ),
-        15.kw,
-        _buildButton(
-          "Reject Selected",
-          Colors.redAccent,
-          () {
-            if (controller.selectedRequestIds.isEmpty) {
-              SnackbarHelper.showSnackbar(
-                title: "No Selection",
-                message: "Please select at least one request to reject.",
-              );
-              return;
-            } else {
-              _buildReasonDialogue();
-            }
-          },
-        ),
-      ],
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 8.0,vertical: 4.0),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        children: [
+          Expanded(
+            child: _buildButton(
+              "Reject Selected",
+              Colors.red.shade400,
+              () {
+                if (controller.selectedRequestIds.isEmpty) {
+                  SnackbarHelper.showSnackbar(
+                    title: "No Selection",
+                    message: "Please select at least one request to reject.",
+                  );
+                  return;
+                } else {
+                  _buildReasonDialogue();
+                }
+              },
+            ),
+          ),
+          15.kw,
+          Expanded(
+            child: _buildButton(
+              "Approve Selected",
+              AppColors.Purple,
+                  () {
+                if (controller.selectedRequestIds.isEmpty) {
+                  SnackbarHelper.showSnackbar(
+                    title: "No Selection",
+                    message: "Please select at least one request to approve.",
+                  );
+                  return;
+                } else {
+                  _buildApproveDialogue();
+                }
+              },
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -311,6 +317,7 @@ class AttendanceListForApproverScreen extends StatelessWidget {
     return ElevatedButton(
       onPressed: onTap,
       style: ElevatedButton.styleFrom(
+          fixedSize: const Size(170, 25),
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
           backgroundColor: color,
           shape:

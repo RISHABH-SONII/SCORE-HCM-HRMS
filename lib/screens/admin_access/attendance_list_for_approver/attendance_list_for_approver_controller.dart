@@ -3,8 +3,8 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 import 'package:score_hcm/network/response_models/attendance_list_for_approver/attendance_list_for_approver.dart';
-import 'package:score_hcm/network/response_models/attendance_outFencing_listResponse/attendance_outFencing_listResponse.dart';
 import 'package:score_hcm/network/retrofit/ApiEndPoints.dart';
 import 'package:score_hcm/secure_storage.dart';
 import 'package:score_hcm/utils/dialog_helper.dart';
@@ -16,12 +16,11 @@ class AttendanceListForApproverController extends GetxController {
 
   RxList<AttendanceRequestList> attendanceRequestList =
       <AttendanceRequestList>[].obs;
-  RxList<AttendanceOutFencingList> attendanceOutFencingList =
-      <AttendanceOutFencingList>[].obs;
+
   final RxList<int> selectedRequestIds = <int>[].obs;
 
   AttendanceListForApprover? attendanceListForApprover;
-  AttendanceOutFencingListResponse? attendanceOutFencingListResponse;
+
 
   TextEditingController multipleReqRejectionReason = TextEditingController();
 
@@ -35,6 +34,16 @@ class AttendanceListForApproverController extends GetxController {
   void onInit() async {
     super.onInit();
     fetchAttendanceList();
+  }
+
+  String formatDate(String? timestamp) {
+    if (timestamp == null) return '-';
+    try {
+      final date = DateTime.fromMillisecondsSinceEpoch(int.parse(timestamp));
+      return DateFormat('dd MMM yyyy').format(date);
+    } catch (e) {
+      return '-';
+    }
   }
 
   void toggleSelection(int requestId) {
@@ -210,63 +219,18 @@ class AttendanceListForApproverController extends GetxController {
     } on FormatException {
       await _handleError("Invalid server response");
     } catch (e) {
-      await _handleError("Error in fetching attendance list: ${e.toString()}");
+      await _handleError("Something went wrong: ${e.toString()}");
     }
   }
 
-  Future<void> fetchAttendanceOutFencingList() async {
-    final cookie = await _secureStorage.readSecureData("cookie");
-    if (cookie == null || cookie.isEmpty) {
-      await _handleError("Authentication cookie not found.");
-      return;
-    }
 
-    DialogHelper.showLoading();
-
-    try {
-      final response = await http.get(
-        // TODO apply actual params
-        Uri.parse(ApiUrls.attendanceOutFencingHistory("5291", "2024-01-30")),
-        headers: {"Cookie": cookie},
-      ).timeout(const Duration(seconds: 5));
-
-      DialogHelper.dismissDialog();
-
-      if (response.statusCode != 200) {
-        _handleError(
-            "Failed to fetch attendance out fencing history: HTTP ${response.statusCode}");
-        return;
-      }
-
-      final json = jsonDecode(response.body);
-      final status = json["success"]?.toString() == "true";
-
-      if (status) {
-        attendanceOutFencingListResponse =
-            AttendanceOutFencingListResponse.fromJson(json);
-        attendanceOutFencingList.assignAll(
-            attendanceOutFencingListResponse?.attendanceOutFencingList ?? []);
-      } else {
-        await _handleError("Failed to fetch out fencing record");
-      }
-    } on TimeoutException {
-      await _handleError("Request timed out");
-    } on http.ClientException catch (e) {
-      await _handleError("Network error: ${e.message}");
-    } on FormatException {
-      await _handleError("Invalid server response");
-    } catch (e) {
-      await _handleError(
-          "Error in fetching geo_fencing record:: ${e.toString()}");
-    }
-  }
 
   Future<void> _handleError(String error) async {
     if (Get.isDialogOpen == true) {
       DialogHelper.dismissDialog();
     }
     SnackbarHelper.showSnackbar(
-      title: "Error",
+      title: "Failed",
       message: error,
     );
   }

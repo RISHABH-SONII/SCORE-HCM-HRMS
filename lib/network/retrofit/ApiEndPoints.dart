@@ -23,6 +23,7 @@ class ApiUrls {
       "$baseUrl/company/viewLeaveStatusAndroid.html";
   static const String showLeaveBalanceAndroid =
       "$baseUrl/company/showLeaveBalanceAndroid.html";
+  static const String logOut = "$baseUrl/logoutAndroid.html";
 
   //admin access api's
   static const String attendanceListForApprover =
@@ -43,6 +44,22 @@ class ApiUrls {
   static const String rejectMultipleLeaveRequestAndroid =
       "$baseUrl/company/rejectMultipleLeaveRequestAndroid.html";
 
+  //Get the the list of changeAttendance Request
+  static const String attendanceChangeRequestListForApprover =
+      "$baseUrl/company/manageAttendanceChangeRequestAndroid.html";
+
+  //approve multiple changeAttendance Request
+  static const String approveMultipleAttendanceChangeRequest =
+      "$baseUrl/company/approveMultipleChangeAttendanceRequestAndroid.html";
+
+  //reject multiple changeAttendance Request
+  static const String rejectMultipleAttendanceChangeRequest =
+      "$baseUrl/company/rejectMultipleChangeRequestAndroid.html";
+
+  static const String rejectSingleAttendanceChangeRequest =
+      "$baseUrl/company/rejectChangeAttendanceRequestAndroid.html";
+
+
   // Dynamic URLs
   static String login(String username, String password, String companyCode) =>
       "$baseUrl/login.html?uname=$username&pwd=$password&loginCompanycode=$companyCode";
@@ -61,5 +78,9 @@ class ApiUrls {
 
   static String attendanceOutFencingHistory(String employeeId, String date) =>
       "$baseUrl/company/attendanceOutFencingHistoryAndroid.html?employeeId=$employeeId&date=$date";
+
+  static String approveSingleAttendanceChangeRequest(String employeeId) =>
+      "$baseUrl/company/approveChangeAttendanceRequestAndroid.html?id=$employeeId";
+
 // static String approveLeaveRequestAndroid(String leaveId,String reason) => "$baseUrl/company/approveAttendanceRequestAndroid.html?leaveId=$leaveId&reason=$reason";
 }

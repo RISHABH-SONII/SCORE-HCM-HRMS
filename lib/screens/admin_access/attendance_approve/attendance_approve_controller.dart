@@ -19,6 +19,7 @@ class AttendanceApproveController extends GetxController {
 
   AttendanceListForApproverController listController = Get.find();
   final SecureStorage _secureStorage = SecureStorage();
+
   TextEditingController employeeNameController = TextEditingController();
   TextEditingController employeeNoController = TextEditingController();
   TextEditingController employeeIdController = TextEditingController();
@@ -29,7 +30,7 @@ class AttendanceApproveController extends GetxController {
   TextEditingController outTimeController = TextEditingController();
   TextEditingController reasonController = TextEditingController();
   TextEditingController descriptionController = TextEditingController();
-  TextEditingController temporaryController = TextEditingController();
+  TextEditingController requestIdController = TextEditingController();
 
   TextEditingController rejectReasonController = TextEditingController();
 
@@ -47,14 +48,14 @@ class AttendanceApproveController extends GetxController {
 
   Future<void> valueAssigner() async {
 
-    attendanceOutFencingList = fetchedJson["outFencingRecord"] ?? [];
+    attendanceOutFencingList.assignAll(fetchedJson["outFencingRecord"] ?? []);
     int timestamp = int.tryParse(fetchedJson["date"]) ?? 0;
     DateTime date = DateTime.fromMillisecondsSinceEpoch(timestamp);
     String formattedDate = DateFormat('dd-MM-yyyy').format(date);
 
     //assign
     reqId.value = fetchedJson["requestId"] ?? "";
-    temporaryController.text = reqId.value;
+    requestIdController.text = reqId.value;
     fromDateController.text = formattedDate;
     toDateController.text = formattedDate;
     inTimeController.text = fetchedJson["inTime"] ?? "";
@@ -65,6 +66,26 @@ class AttendanceApproveController extends GetxController {
     employeeIdController.text = fetchedJson["employeeId"] ?? "0";
     employeeNameController.text = fetchedJson["employeeName"] ?? "";
     employeeNoController.text =fetchedJson["employeeNo"] ?? "";
+  }
+
+  void valueReducer() async{
+    attendanceOutFencingList.clear();
+    int timestamp = 0;
+    DateTime date = DateTime.fromMillisecondsSinceEpoch(timestamp);
+    String formattedDate = DateFormat('dd-MM-yyyy').format(date);
+
+    reqId.value = "";
+    requestIdController.text = reqId.value;
+    fromDateController.text = formattedDate;
+    toDateController.text = formattedDate;
+    inTimeController.text = "";
+    outTimeController.text = "";
+    reasonController.text = "";
+    descriptionController.text = "";
+
+    employeeIdController.text = "0";
+    employeeNameController.text = "";
+    employeeNoController.text = "";
   }
 
   Future<void> approveAttendanceRequest(String requestId) async {

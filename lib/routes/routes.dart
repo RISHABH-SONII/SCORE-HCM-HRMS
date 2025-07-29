@@ -6,8 +6,11 @@ abstract class Routes {
   static const applyLeave = '/applyLeaveScreen';
   static const attendanceRegularization = '/attendanceRegularization';
   static const changeInTimeOutTime = '/changeInTimeOutTime';
+  static const approveAttendanceChangeRequestList = '/approveAttendanceChangeRequestList';
+  static const approveAttendanceChangeRequest = '/approveAttendanceChangeRequest';
   static const approveAttendanceList = '/approveAttendanceList';
   static const approveAttendance = '/approveAttendance';
+  static const outFencingRecord = '/outFencingRecord';
   static const approveLeaveList = '/approveLeaveList';
   static const approveLeave = '/approveLeave';
   static const leaveStatus = '/leaveStatus';

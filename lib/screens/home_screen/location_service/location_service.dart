@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:device_info_plus/device_info_plus.dart';
+import 'package:flutter/services.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:score_hcm/utils/dialog_helper.dart';
@@ -107,7 +108,7 @@ class LocationService {
     double latitude = 0.0;
     double longitude = 0.0;
     String location = "Unknown Location";
-    String? imei;
+    String? deviceId;
 
     try {
       LocationPermission permission = await Geolocator.checkPermission();
@@ -122,7 +123,7 @@ class LocationService {
           return {
             'latitude': latitude,
             'longitude': longitude,
-            'imei': imei,
+            'imei': deviceId,
             'location': location,
           };
         }
@@ -137,7 +138,7 @@ class LocationService {
         return {
           'latitude': latitude,
           'longitude': longitude,
-          'imei': imei,
+          'imei': deviceId,
           'location': location,
         };
       }
@@ -149,21 +150,19 @@ class LocationService {
 
       // Convert coordinates to address
       List<Placemark> placemarks =
-          await placemarkFromCoordinates(latitude, longitude);
+      await placemarkFromCoordinates(latitude, longitude);
       if (placemarks.isNotEmpty) {
         final p = placemarks.first;
         location =
-            "${p.name}, ${p.street}, ${p.locality}, ${p.administrativeArea}, ${p.country}";
+        "${p.name}, ${p.street}, ${p.locality}, ${p.administrativeArea}, ${p.country}";
       }
 
-      // Get device identifier
-      final deviceInfo = DeviceInfoPlugin();
       if (Platform.isAndroid) {
-        final info = await deviceInfo.androidInfo;
-        imei = info.id;
-      } else {
-        final info = await deviceInfo.iosInfo;
-        imei = info.identifierForVendor;
+        deviceId = await getAndroidId();
+        print("Device Id of android : $deviceId");
+      } else if (Platform.isIOS) {
+        deviceId = await getIosId();
+        print("Device Id of ios : $deviceId");
       }
     } catch (e) {
       SnackbarHelper.showSnackbar(
@@ -176,8 +175,30 @@ class LocationService {
     return {
       'latitude': latitude,
       'longitude': longitude,
-      'imei': imei,
+      'imei': deviceId,
       'location': location,
     };
+  }
+
+  Future<String?> getAndroidId() async {
+    const platform = MethodChannel('com.example.facerecognition_flutter/device_id');
+    try {
+      final String? androidId = await platform.invokeMethod('getAndroidId');
+      return androidId;
+    } on PlatformException catch (e) {
+      print("Failed to get Android ID: '${e.message}'.");
+      return null;
+    }
+  }
+
+  Future<String?> getIosId() async{
+    const platform = MethodChannel('com.example.facerecognition_flutter/device_info');
+    try {
+      final String deviceId = await platform.invokeMethod('getDeviceId');
+      return deviceId;
+    } on PlatformException catch (e) {
+      print("Failed to get Ios ID: '${e.message}'.");
+      return 'unknown_device_id';
+    }
   }
 }

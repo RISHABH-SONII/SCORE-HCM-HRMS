@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 import 'package:score_hcm/network/response_models/leave_request_list_response_for_approver/leave_request_list_response_for_approver.dart';
 import 'package:score_hcm/network/retrofit/ApiEndPoints.dart';
 import 'package:score_hcm/secure_storage.dart';
@@ -31,6 +32,16 @@ class LeaveListForApproverController extends GetxController {
   void onInit() {
     super.onInit();
     fetchLeaveList();
+  }
+
+  String formatDate(String? timestamp) {
+    if (timestamp == null) return '-';
+    try {
+      final date = DateTime.fromMillisecondsSinceEpoch(int.parse(timestamp));
+      return DateFormat('dd MMM yyyy').format(date);
+    } catch (e) {
+      return '-';
+    }
   }
 
   void toggleSelection(int requestId) {

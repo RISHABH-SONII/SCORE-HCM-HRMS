@@ -114,6 +114,7 @@ class HomeController extends GetxController {
     isLocationEnable.value = (await storage.readSecureData("isLocationEnable")) == "true";
     print("printing when assigned in homecontroller :: ${isLocationEnable.value}");
     officeLat.value = double.tryParse(await storage.readSecureData("workLocationLatitude") ?? "0.0") ?? 0.0;
+    // officeLat.value = 22.7475730;
 
     comName.value = await storage.readSecureData("companyName") ?? "";
     fencingRadius.value = int.tryParse(await storage.readSecureData("fencingRadius") ?? "0") ?? 0;
@@ -122,6 +123,7 @@ class HomeController extends GetxController {
     trackingApplicable.value = (await storage.readSecureData("trackingApplicable")) == "true";
 
     officeLong.value = double.tryParse(await storage.readSecureData("workLocationLongitude") ?? "0.0") ?? 0.0;
+    // officeLong.value = 75.8963763;
     punchOutTime.value = await storage.readSecureData("trackingEndTime") ?? "";
     empImage.value = await storage.readSecureData("employeeImage") ?? "";
     isCompanyAdmin.value = (await storage.readSecureData("isCompanyAdmin")) == "true";

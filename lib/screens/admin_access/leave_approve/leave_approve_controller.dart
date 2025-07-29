@@ -25,6 +25,7 @@ class LeaveApproveController extends GetxController {
   TextEditingController appliedDateController = TextEditingController();
   TextEditingController fromDateController = TextEditingController();
   TextEditingController toDateController = TextEditingController();
+  TextEditingController compOffDateController = TextEditingController();
 
   TextEditingController leaveTypeController = TextEditingController();
   TextEditingController reasonController = TextEditingController();
@@ -50,7 +51,8 @@ class LeaveApproveController extends GetxController {
     fromDateController.text =
         _formatDate(fetchedJson["leaveFromDate"].toString());
     toDateController.text = _formatDate(fetchedJson["leaveToDate"].toString());
-
+    compOffDateController.text =
+        _formatDate(fetchedJson["compOffAgainstDate"].toString());
     leaveTypeController.text = fetchedJson["leaveType"];
     reasonController.text = fetchedJson["reasonForLeave"];
     descriptionController.text = fetchedJson["description"];

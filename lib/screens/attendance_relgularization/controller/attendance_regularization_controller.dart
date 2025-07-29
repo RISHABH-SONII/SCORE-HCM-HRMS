@@ -70,7 +70,7 @@ class AttendanceRegularizationController extends GetxController{
       context: context,
       initialDate: DateTime.now(),
       firstDate: DateTime(2000),
-      lastDate: DateTime(2100),
+      lastDate: DateTime.now(),
     );
 
     if (pickedDate != null) {
@@ -143,7 +143,7 @@ class AttendanceRegularizationController extends GetxController{
     update();
   }
 
-  void validateAndSubmitLeaveRequest() {
+  void validateAndSubmitAttendanceRequest() {
     // Clear previous error
     errorMessage.value = "";
 

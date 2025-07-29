@@ -61,12 +61,17 @@ class ViewLeaveBalanceListScreen extends StatelessWidget {
                                       crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
                                         Text(
-                                          "Opening Balance: ${leaveBalanceListItem.openingBalance ?? '-'}",
-                                          style: AppFonts.Inter.copyWith(fontSize: 14),
+                                          "Max Leave Allowed Per Year: ${leaveBalanceListItem.maxLeaveAllowedPerYear ?? '-'}",
+                                          style: AppFonts.Inter.copyWith(color: Colors.grey[700],fontSize: 12),
                                         ),
                                         const SizedBox(height: 6),
                                         Text(
-                                          "Leave Balance: ${leaveBalanceListItem.leaveBalance ?? '-'}",
+                                          "Opening Balance: ${leaveBalanceListItem.openingBalance ?? '-'}",
+                                          style: AppFonts.Inter.copyWith(color: Colors.grey[700],fontSize: 12),
+                                        ),
+                                        const SizedBox(height: 6),
+                                        Text(
+                                          "Leave Credited: ${leaveBalanceListItem.leaveCredited ?? '-'}",
                                           style: AppFonts.Inter.copyWith(color: Colors.grey[700],fontSize: 12),
                                         ),
                                         const SizedBox(height: 6),
@@ -76,13 +81,8 @@ class ViewLeaveBalanceListScreen extends StatelessWidget {
                                         ),
                                         const SizedBox(height: 6),
                                         Text(
-                                          "Max Leave Allowed Per Year: ${leaveBalanceListItem.maxLeaveAllowedPerYear ?? '-'}",
-                                          style: AppFonts.Inter.copyWith(color: Colors.grey[700],fontSize: 12),
-                                        ),
-                                        const SizedBox(height: 6),
-                                        Text(
-                                          "Leave Credited: ${leaveBalanceListItem.leaveCredited ?? '-'}",
-                                          style: AppFonts.Inter.copyWith(color: Colors.grey[700],fontSize: 12),
+                                          "Leave Balance: ${leaveBalanceListItem.leaveBalance ?? '-'}",
+                                          style: AppFonts.Inter.copyWith(fontSize: 14),
                                         ),
                                       ],
                                     ),
