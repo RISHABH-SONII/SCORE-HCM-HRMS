@@ -23,6 +23,7 @@ class ApiUrls {
       "$baseUrl/company/viewLeaveStatusAndroid.html";
   static const String showLeaveBalanceAndroid =
       "$baseUrl/company/showLeaveBalanceAndroid.html";
+  static const String punchOut = "$baseUrl/company/punchOutTimeAndroid.html";
   static const String logOut = "$baseUrl/logoutAndroid.html";
 
   //admin access api's

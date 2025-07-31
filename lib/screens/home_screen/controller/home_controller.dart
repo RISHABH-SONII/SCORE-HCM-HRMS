@@ -1,17 +1,23 @@
+import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:score_hcm/face/face_reco.dart';
+import 'package:score_hcm/network/response_models/out_punch_response/out_punch_response.dart';
+import 'package:score_hcm/network/retrofit/ApiEndPoints.dart';
+import 'package:score_hcm/routes/app_pages.dart';
 import 'package:score_hcm/screens/home_screen/attendance_service/attendance_service.dart';
 import 'package:score_hcm/screens/home_screen/facesdk_service/facesdk_service.dart';
 import 'package:score_hcm/screens/home_screen/location_service/location_service.dart';
 import 'package:score_hcm/screens/home_screen/model/person.dart';
 import 'package:score_hcm/secure_storage.dart';
+import 'package:score_hcm/utils/dialog_helper.dart';
 import 'package:score_hcm/utils/permission_service.dart';
 import 'package:score_hcm/utils/snackbar_helper.dart';
 
 import '../../../../network/response_models/login_response/login_response.dart';
+import 'package:http/http.dart' as http;
 
 class HomeController extends GetxController {
   final LocationService _locationService = LocationService();
@@ -20,6 +26,11 @@ class HomeController extends GetxController {
 
   final ScrollController scrollController = ScrollController();
   final ScrollController scrollControllerotwo = ScrollController();
+
+  final SecureStorage _secureStorage = SecureStorage();
+
+  OutPunchResponse? punchOutResponse;
+  RxList<PunchOutData> punchOutData = <PunchOutData>[].obs;
 
   // home controller related
   RxBool isFencingApplicable = false.obs;
@@ -51,6 +62,7 @@ class HomeController extends GetxController {
   RxBool isFaceIdRegistered = false.obs;
   RxString faceIdImage = "".obs;
   RxString trackingInterval = "".obs;
+
   // // double officeLatt = 22.7475730;
   // // double officeLongg = 75.8963763;
 
@@ -90,7 +102,8 @@ class HomeController extends GetxController {
       if (!granted) {
         SnackbarHelper.showSnackbar(
           title: "Permissions Required",
-          message: "Please enable camera and location permissions in app settings",
+          message:
+              "Please enable camera and location permissions in app settings",
         );
       }
     } catch (e) {
@@ -101,35 +114,51 @@ class HomeController extends GetxController {
     }
   }
 
-  Future<void> valueAssigner() async{
+  Future<void> valueAssigner() async {
     final storage = SecureStorage();
-    isFencingApplicable.value = (await storage.readSecureData("isFencingApplicable")) == "true";
-    isAttendanceMode.value = (await storage.readSecureData("attendanceMode")) == "true";
+    isFencingApplicable.value =
+        (await storage.readSecureData("isFencingApplicable")) == "true";
+    isAttendanceMode.value =
+        (await storage.readSecureData("attendanceMode")) == "true";
 
-    employeeId.value = int.tryParse(await storage.readSecureData("employeeId") ?? 0) ?? 0;
+    employeeId.value =
+        int.tryParse(await storage.readSecureData("employeeId") ?? 0) ?? 0;
 
-    isAttendanceExist.value = (await storage.readSecureData("isAttendanceExist")) == "true";
+    isAttendanceExist.value =
+        (await storage.readSecureData("isAttendanceExist")) == "true";
     faceIdImage.value = await storage.readSecureData("faceId") ?? "";
     empMail.value = await storage.readSecureData("employeeEmailId") ?? "";
-    isLocationEnable.value = (await storage.readSecureData("isLocationEnable")) == "true";
-    print("printing when assigned in homecontroller :: ${isLocationEnable.value}");
-    officeLat.value = double.tryParse(await storage.readSecureData("workLocationLatitude") ?? "0.0") ?? 0.0;
+    isLocationEnable.value =
+        (await storage.readSecureData("isLocationEnable")) == "true";
+    print(
+        "printing when assigned in homecontroller :: ${isLocationEnable.value}");
+    officeLat.value = double.tryParse(
+            await storage.readSecureData("workLocationLatitude") ?? "0.0") ??
+        0.0;
     // officeLat.value = 22.7475730;
 
     comName.value = await storage.readSecureData("companyName") ?? "";
-    fencingRadius.value = int.tryParse(await storage.readSecureData("fencingRadius") ?? "0") ?? 0;
+    fencingRadius.value =
+        int.tryParse(await storage.readSecureData("fencingRadius") ?? "0") ?? 0;
     empName.value = await storage.readSecureData("employeeName") ?? "";
-    isFaceIdRegistered.value = (await storage.readSecureData("faceIdRegistered")) == "true";
-    trackingApplicable.value = (await storage.readSecureData("trackingApplicable")) == "true";
+    isFaceIdRegistered.value =
+        (await storage.readSecureData("faceIdRegistered")) == "true";
+    trackingApplicable.value =
+        (await storage.readSecureData("trackingApplicable")) == "true";
 
-    officeLong.value = double.tryParse(await storage.readSecureData("workLocationLongitude") ?? "0.0") ?? 0.0;
+    officeLong.value = double.tryParse(
+            await storage.readSecureData("workLocationLongitude") ?? "0.0") ??
+        0.0;
     // officeLong.value = 75.8963763;
     punchOutTime.value = await storage.readSecureData("trackingEndTime") ?? "";
     empImage.value = await storage.readSecureData("employeeImage") ?? "";
-    isCompanyAdmin.value = (await storage.readSecureData("isCompanyAdmin")) == "true";
-    isFaceIdApplicable.value = (await storage.readSecureData("faceIdApplicable")) == "true";
+    isCompanyAdmin.value =
+        (await storage.readSecureData("isCompanyAdmin")) == "true";
+    isFaceIdApplicable.value =
+        (await storage.readSecureData("faceIdApplicable")) == "true";
     logoImage.value = await storage.readSecureData("companyLogo") ?? "";
-    trackingInterval.value = await storage.readSecureData("trackingInterval") ?? "";
+    trackingInterval.value =
+        await storage.readSecureData("trackingInterval") ?? "";
     empCode.value = await storage.readSecureData("empCode") ?? "";
 
     print(
@@ -205,7 +234,8 @@ class HomeController extends GetxController {
 
     // register if not registered
     else if (!isFaceIdRegistered.value) {
-      final newPersons = await _faceSDKService.enrollFromUserInput(); // TODO remove askName method
+      final newPersons = await _faceSDKService
+          .enrollFromUserInput(); // TODO remove askName method
       if (newPersons.isEmpty) return;
 
       try {
@@ -261,5 +291,147 @@ class HomeController extends GetxController {
         inFencing: inFencing.value,
         isFencingApplicable: isFencingApplicable.value,
         isLocationEnabled: isLocationEnable.value);
+  }
+
+  Future<void> punchOut() async {
+    try {
+      final cookie = await _secureStorage.readSecureData("cookie");
+      if (cookie == null || cookie.isEmpty) {
+        await _handleError("Authentication cookie not found");
+        return;
+      }
+
+      final deviceData = await _locationService
+          .getLatLongAndIMEI()
+          .timeout(const Duration(seconds: 10));
+
+      final body = await _prepareRequestBody(
+        isLocationEnabled: isLocationEnable.value,
+        isFencingApplicable: isFencingApplicable.value,
+        inFencing: inFencing.value,
+        deviceData: deviceData,
+      );
+
+      DialogHelper.showLoading();
+
+      final response = await http
+          .post(
+            Uri.parse(ApiUrls.punchOut),
+            headers: {
+              "Cookie": cookie,
+              "Content-Type": "application/json",
+            },
+            body: body,
+          )
+          .timeout(const Duration(seconds: 5));
+
+      DialogHelper.dismissDialog();
+
+      if (response.statusCode != 200) {
+        await _handleError("Failed to punch-out : HTTP ${response.statusCode}");
+        return;
+      }
+
+      final json = jsonDecode(response.body);
+      final message = json["message"] ?? "No Message From Server";
+      final status = json["success"]?.toString() == "true";
+      if (status) {
+        punchOutResponse = OutPunchResponse.fromJson(json);
+        SnackbarHelper.showSnackbar(title: "Success", message: message);
+      } else {
+        // Get.back();
+        await _handleError(message);
+      }
+    } on TimeoutException {
+      await _handleError("Requested timed out");
+    } on http.ClientException catch (e) {
+      await _handleError("Network error: ${e.message}");
+    } on FormatException {
+      await _handleError("Invalid server response");
+    } catch (e) {
+      _handleError("Something went wrong: ${e.toString()}");
+    }
+  }
+
+  Future<String> _prepareRequestBody({
+    required bool isLocationEnabled,
+    required bool isFencingApplicable,
+    required bool inFencing,
+    required Map<String, dynamic> deviceData,
+  }) async {
+    final latitude = deviceData['latitude'];
+    final longitude = deviceData['longitude'];
+    final imei = deviceData['imei'] ?? 'unknown';
+    final location = deviceData['location'] ?? 'LiveLocation';
+
+    final body = {
+      'imei': imei,
+      'location': location,
+    };
+
+    if (isLocationEnabled) {
+      // Validate coordinates
+      if (latitude == null || longitude == null) {
+        SnackbarHelper.showSnackbar(
+            title: "Location status", message: "Invalid location coordinates");
+      }
+      body['Coordinates'] = "$latitude, $longitude";
+      body["inFencing"] = isFencingApplicable ? inFencing : true;
+    } else {
+      body["Coordinates"] = "NoCoordinates";
+      body["inFencing"] = true;
+    }
+    return jsonEncode(body);
+  }
+
+  Future<void> logOut() async {
+    try{
+      final cookie = await _secureStorage.readSecureData("cookie");
+      if(cookie == null || cookie.isEmpty){
+        await _handleError("Authentication cookie not found");
+        return;
+      }
+
+      DialogHelper.showLoading();
+
+      final response = await http.post(
+        Uri.parse(ApiUrls.logOut),
+        headers: {
+          "Cookie" : cookie,
+        },
+      );
+
+      DialogHelper.dismissDialog();
+
+      if(response.statusCode != 200){
+        await _handleError("Failed to punch-out : HTTP ${response.statusCode}");
+        return;
+      }
+
+      final json = jsonDecode(response.body);
+      final message = json["message"] ?? "No Message From Server";
+      final status = json["success"]?.toString() == "true";
+
+      if(status){
+        _secureStorage.deleteAllData();
+        SnackbarHelper.showSnackbar(title: "Success", message: message);
+        Get.offAllNamed(Routes.login);
+      }
+      else{
+        await _handleError(message);
+      }
+    }on TimeoutException {
+      await _handleError("Request timed out");
+    }on http.ClientException catch(e) {
+      await _handleError("Network Error : ${e.message}");
+    }on FormatException {
+      await _handleError("Invalid server response");
+    }catch (e) {
+      await _handleError("Something went wrong : ${e.toString()}");
+    }
+  }
+
+  Future<void> _handleError(String error) async {
+    SnackbarHelper.showSnackbar(title: "Failed", message: error);
   }
 }

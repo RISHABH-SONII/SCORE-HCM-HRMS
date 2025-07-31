@@ -3,9 +3,11 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:score_hcm/network/location/location_controller.dart';
+import 'package:score_hcm/routes/app_pages.dart';
 import 'package:score_hcm/screens/log_in_screen/controller/time_controller.dart';
 import 'package:score_hcm/secure_storage.dart';
 import 'package:score_hcm/utils/appColors.dart';
+import 'package:score_hcm/utils/app_extensions.dart';
 import 'package:score_hcm/utils/appfonts.dart';
 import 'package:score_hcm/widgets/custom_drawer.dart';
 import '../controller/home_controller.dart';
@@ -20,7 +22,7 @@ class HomeView extends StatelessWidget {
       Get.put(HomeController(), permanent: true);
   final LocationController locationController = Get.put(LocationController());
   final TimeController timeController = Get.put(TimeController());
-  
+
   @override
   Widget build(BuildContext context) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -92,8 +94,8 @@ class HomeView extends StatelessWidget {
                       height: 20,
                     ),
                     Container(
-                      padding:
-                          const EdgeInsets.only(top: 12, left: 12, bottom: 12,right: 12),
+                      padding: const EdgeInsets.only(
+                          top: 12, left: 12, bottom: 12, right: 12),
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(8),
@@ -139,8 +141,8 @@ class HomeView extends StatelessWidget {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Obx(
-                                      () =>
-                                          Text("Name : ${homeController.empName}"),
+                                      () => Text(
+                                          "Name : ${homeController.empName}"),
                                     ),
                                     const SizedBox(
                                       height: 10,
@@ -190,50 +192,90 @@ class HomeView extends StatelessWidget {
                           const SizedBox(
                             height: 10,
                           ),
-                          Obx(
-                                () {
-                              return homeController.isAttendanceMode.value
-                                  ? Container(
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 2.5, vertical: 0),
-                                height: 29.27,
-                                width: double.infinity,
-                                // Set the specified height
-                                decoration: BoxDecoration(
-                                  gradient: const LinearGradient(
-                                    colors: [
-                                      Color(0xFF6540C3),
-                                      Color(0xFF3E30A2)
-                                    ], // Gradient colors
-                                    begin: Alignment.centerLeft,
-                                    end: Alignment.centerRight,
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 2.5, vertical: 0),
+                                  height: 29.27,
+                                  width: double.infinity,
+                                  // Set the specified height
+                                  decoration: BoxDecoration(
+                                    gradient: const LinearGradient(
+                                      colors: [
+                                        Color(0xFF6540C3),
+                                        Color(0xFF3E30A2)
+                                      ], // Gradient colors
+                                      begin: Alignment.centerLeft,
+                                      end: Alignment.centerRight,
+                                    ),
+                                    borderRadius: BorderRadius.circular(5),
                                   ),
-                                  borderRadius:
-                                  BorderRadius.circular(5),
-                                ),
-                                child: Center(
-                                  child: GestureDetector(
-                                    onTap: () async{
-                                      if(homeController.isFaceIdApplicable.value){
-                                        await homeController
-                                            .enrollPerson(context);
-                                      }
-                                      else{
-                                        homeController
-                                            .markAttendance();
-                                      }
-                                    },
-                                    child: const Text(
-                                      "Mark Attendance",
-                                      style: TextStyle(
-                                          fontSize: 12,
-                                          color: Colors.white),
+                                  child: Center(
+                                    child: GestureDetector(
+                                      onTap: () async {
+                                        await homeController.punchOut();
+                                      },
+                                      child: const Text(
+                                        "Punch Out",
+                                        style: TextStyle(
+                                            fontSize: 12, color: Colors.white),
+                                      ),
                                     ),
                                   ),
                                 ),
-                              )
-                                  : const SizedBox.shrink();
-                            },
+                              ),
+                              5.kw,
+                              Expanded(
+                                child: Obx(
+                                  () {
+                                    return homeController.isAttendanceMode.value
+                                        ? Container(
+                                            padding: const EdgeInsets.symmetric(
+                                                horizontal: 2.5, vertical: 0),
+                                            height: 29.27,
+                                            width: double.infinity,
+                                            // Set the specified height
+                                            decoration: BoxDecoration(
+                                              gradient: const LinearGradient(
+                                                colors: [
+                                                  Color(0xFF6540C3),
+                                                  Color(0xFF3E30A2)
+                                                ], // Gradient colors
+                                                begin: Alignment.centerLeft,
+                                                end: Alignment.centerRight,
+                                              ),
+                                              borderRadius:
+                                                  BorderRadius.circular(5),
+                                            ),
+                                            child: Center(
+                                              child: GestureDetector(
+                                                onTap: () async {
+                                                  if (homeController
+                                                      .isFaceIdApplicable
+                                                      .value) {
+                                                    await homeController
+                                                        .enrollPerson(context);
+                                                  } else {
+                                                    homeController
+                                                        .markAttendance();
+                                                  }
+                                                },
+                                                child: const Text(
+                                                  "Mark Attendance",
+                                                  style: TextStyle(
+                                                      fontSize: 12,
+                                                      color: Colors.white),
+                                                ),
+                                              ),
+                                            ),
+                                          )
+                                        : const SizedBox.shrink();
+                                  },
+                                ),
+                              ),
+                            ],
                           ),
                         ],
                       ),
@@ -1197,8 +1239,7 @@ class HomeView extends StatelessWidget {
                         ),
                         child: Text(
                           homeController.faceStatus.value == 'success'
-                              ? homeController.attendanceStatus.value ==
-                                      "true"
+                              ? homeController.attendanceStatus.value == "true"
                                   ? "Attendance Logged"
                                   : "Attendance Failed"
                               : "Face Mismatch",

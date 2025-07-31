@@ -16,6 +16,8 @@ class LeaveApproveController extends GetxController {
 
   LeaveListForApproverController listController = Get.find();
 
+  final RxBool isCompOffLeave = false.obs;
+
   final SecureStorage _secureStorage = SecureStorage();
 
   TextEditingController leaveRequestIdController = TextEditingController();
@@ -41,6 +43,24 @@ class LeaveApproveController extends GetxController {
     await assigner();
   }
 
+  @override
+  void onClose() {
+    // TODO: implement onClose
+    super.onClose();
+    leaveRequestIdController.clear();
+    employeeNameController.clear();
+    employeeIdController.clear();
+    employeeNoController.clear();
+    appliedDateController.clear();
+    fromDateController.clear();
+    toDateController.clear();
+    compOffDateController.clear();
+    leaveTypeController.clear();
+    reasonController.clear();
+    descriptionController.clear();
+    isCompOffLeave.value = false;
+  }
+
   Future<void> assigner() async {
     leaveRequestIdController.text = fetchedJson["leaveId"].toString();
     employeeNameController.text = fetchedJson["employeeName"];
@@ -51,28 +71,49 @@ class LeaveApproveController extends GetxController {
     fromDateController.text =
         _formatDate(fetchedJson["leaveFromDate"].toString());
     toDateController.text = _formatDate(fetchedJson["leaveToDate"].toString());
-    compOffDateController.text =
-        _formatDate(fetchedJson["compOffAgainstDate"].toString());
+
+    final compOffDate = fetchedJson["compOffAgainstDate"];
+    isCompOffLeave.value = compOffDate != null; // Only true if date exists
+
+    if (isCompOffLeave.value) {
+      compOffDateController.text = _formatDate(compOffDate);
+    } else {
+      compOffDateController.clear(); // Ensure field is empty
+    }
     leaveTypeController.text = fetchedJson["leaveType"];
     reasonController.text = fetchedJson["reasonForLeave"];
     descriptionController.text = fetchedJson["description"];
   }
 
+  void valueReducer() async {
+    leaveRequestIdController.clear();
+    employeeNameController.clear();
+    employeeIdController.clear();
+    employeeNoController.clear();
+    appliedDateController.clear();
+    fromDateController.clear();
+    toDateController.clear();
+    compOffDateController.clear();
+    leaveTypeController.clear();
+    reasonController.clear();
+    descriptionController.clear();
+    isCompOffLeave.value = false;
+  }
+
   String _formatDate(dynamic date) {
-    try {
-      if (date is int) {
-        return DateFormat('dd/MM/yy')
-            .format(DateTime.fromMillisecondsSinceEpoch(date));
-      } else if (date is String && RegExp(r'^\d+$').hasMatch(date)) {
-        // In case timestamp comes as string
-        return DateFormat('dd/MM/yy')
-            .format(DateTime.fromMillisecondsSinceEpoch(int.parse(date)));
-      } else {
-        return DateFormat('dd/MM/yy').format(DateTime.parse(date));
-      }
-    } catch (e) {
-      debugPrint('Date parsing failed for: $date -> $e');
+    if (date == null || date == 0 || (date is String && date.isEmpty)) {
       return '';
+    }
+
+    try {
+      final timestamp = int.tryParse(date.toString());
+      if (timestamp == null || timestamp == 0) return '';
+
+      return DateFormat('dd/MM/yy').format(
+        DateTime.fromMillisecondsSinceEpoch(timestamp),
+      );
+    } catch (e) {
+      return ''; // Fail silently
     }
   }
 

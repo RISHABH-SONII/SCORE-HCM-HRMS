@@ -22,6 +22,7 @@ class CustomDrawer extends StatelessWidget {
   final LocationService _locationService = LocationService();
 
 
+
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -187,9 +188,9 @@ class CustomDrawer extends StatelessWidget {
               const SizedBox(width: 10),
               Expanded(
                 child: ElevatedButton(
-                  onPressed: () {
+                  onPressed: () async {
                     Get.back(); // close dialog
-                    logoutApi(); // perform logout
+                    await homeController.logOut(); // perform logout
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.Purple,
@@ -208,97 +209,97 @@ class CustomDrawer extends StatelessWidget {
     );
   }
 
-  Future<void> logoutApi() async {
+  // Future<void> logoutApi() async {
+  //
+  //   try {
+  //     final deviceData = await _locationService.getLatLongAndIMEI().timeout(const Duration(seconds: 10));
+  //     final body = await _prepareRequestBody(
+  //       isLocationEnabled: homeController.isLocationEnable.value,
+  //       isFencingApplicable: homeController.isFencingApplicable.value,
+  //       inFencing: homeController.inFencing.value,
+  //       deviceData: deviceData,
+  //     );
+  //
+  //     final cookie = await _secureStorage.readSecureData("cookie");
+  //     if (cookie == null || cookie.isEmpty) {
+  //       _handleError("Authentication cookie not found");
+  //     }
+  //     DialogHelper.showLoading();
+  //
+  //     final response = await http.post(
+  //       Uri.parse(ApiUrls.logOut),
+  //       headers: {
+  //         "Cookie": cookie,
+  //         "Content-Type": "application/json",
+  //       },
+  //       body: jsonEncode(body),
+  //     ).timeout(const Duration(seconds: 5));
+  //
+  //     DialogHelper.dismissDialog();
+  //
+  //     if (response.statusCode != 200) {
+  //       _handleError("Failed to logout: HTTP ${response.statusCode}");
+  //       return;
+  //     }
+  //
+  //     final json = jsonDecode(response.body);
+  //     final message = json["message"] ?? "No message from server";
+  //     final status = json["success"] == true;
+  //
+  //     if (status == true) {
+  //       _secureStorage.deleteAllData();
+  //       Get.offAllNamed(Routes.login);
+  //       SnackbarHelper.showSnackbar(title: "Success", message: message);
+  //     } else {
+  //       SnackbarHelper.showSnackbar(title: "Failed", message: message);
+  //     }
+  //   } on TimeoutException {
+  //     await _handleError("Request timed out");
+  //   } on http.ClientException catch (e) {
+  //     await _handleError("Network error: ${e.message}");
+  //   } on FormatException {
+  //     await _handleError("Invalid server response");
+  //   } catch (e) {
+  //     _handleError("Something went wrong : ${e.toString()}");
+  //   }
+  // }
+  //
+  // Future<Map<String, dynamic>> _prepareRequestBody({
+  //   required bool isLocationEnabled,
+  //   required bool isFencingApplicable,
+  //   required bool inFencing,
+  //   required Map<String, dynamic> deviceData,
+  // }) async {
+  //   final latitude = deviceData['latitude'];
+  //   final longitude = deviceData['longitude'];
+  //   final imei = deviceData['imei'] ?? 'unknown';
+  //   final location = deviceData['location'] ?? 'LiveLocation';
+  //
+  //   final body = {
+  //     'imei': imei,
+  //     'location': location,
+  //   };
+  //
+  //   if (isLocationEnabled) {
+  //     // Validate coordinates
+  //     if (latitude == null || longitude == null) {
+  //       SnackbarHelper.showSnackbar(title: "Location status", message: "Invalid location coordinates");
+  //     }
+  //     body['Coordinates'] = "$latitude, $longitude";
+  //     body["inFencing"] = isFencingApplicable ? inFencing : true;
+  //   } else {
+  //     body["Coordinates"] = "NoCoordinates";
+  //     body["inFencing"] = true;
+  //   }
+  //   return body;
+  // }
 
-    try {
-      final deviceData = await _locationService.getLatLongAndIMEI().timeout(const Duration(seconds: 10));
-      final body = await _prepareRequestBody(
-        isLocationEnabled: homeController.isLocationEnable.value,
-        isFencingApplicable: homeController.isFencingApplicable.value,
-        inFencing: homeController.inFencing.value,
-        deviceData: deviceData,
-      );
-
-      final cookie = await _secureStorage.readSecureData("cookie");
-      if (cookie == null || cookie.isEmpty) {
-        _handleError("Authentication cookie not found");
-      }
-      DialogHelper.showLoading();
-
-      final response = await http.post(
-        Uri.parse(ApiUrls.logOut),
-        headers: {
-          "Cookie": cookie,
-          "Content-Type": "application/json",
-        },
-        body: jsonEncode(body),
-      ).timeout(const Duration(seconds: 5));
-
-      DialogHelper.dismissDialog();
-
-      if (response.statusCode != 200) {
-        _handleError("Failed to logout: HTTP ${response.statusCode}");
-        return;
-      }
-
-      final json = jsonDecode(response.body);
-      final message = json["message"] ?? "No message from server";
-      final status = json["success"] == true;
-
-      if (status == true) {
-        _secureStorage.deleteAllData();
-        Get.offAllNamed(Routes.login);
-        SnackbarHelper.showSnackbar(title: "Success", message: message);
-      } else {
-        SnackbarHelper.showSnackbar(title: "Failed", message: message);
-      }
-    } on TimeoutException {
-      await _handleError("Request timed out");
-    } on http.ClientException catch (e) {
-      await _handleError("Network error: ${e.message}");
-    } on FormatException {
-      await _handleError("Invalid server response");
-    } catch (e) {
-      _handleError("Something went wrong : ${e.toString()}");
-    }
-  }
-
-  Future<Map<String, dynamic>> _prepareRequestBody({
-    required bool isLocationEnabled,
-    required bool isFencingApplicable,
-    required bool inFencing,
-    required Map<String, dynamic> deviceData,
-  }) async {
-    final latitude = deviceData['latitude'];
-    final longitude = deviceData['longitude'];
-    final imei = deviceData['imei'] ?? 'unknown';
-    final location = deviceData['location'] ?? 'LiveLocation';
-
-    final body = {
-      'imei': imei,
-      'location': location,
-    };
-
-    if (isLocationEnabled) {
-      // Validate coordinates
-      if (latitude == null || longitude == null) {
-        SnackbarHelper.showSnackbar(title: "Location status", message: "Invalid location coordinates");
-      }
-      body['Coordinates'] = "$latitude, $longitude";
-      body["inFencing"] = isFencingApplicable ? inFencing : true;
-    } else {
-      body["Coordinates"] = "NoCoordinates";
-      body["inFencing"] = true;
-    }
-    return body;
-  }
-
-  Future<void> _handleError(String error) async {
-    if (Get.isDialogOpen == true) {
-      DialogHelper.dismissDialog();
-    }
-    SnackbarHelper.showSnackbar(title: "Failed", message: error);
-  }
+  // Future<void> _handleError(String error) async {
+  //   if (Get.isDialogOpen == true) {
+  //     DialogHelper.dismissDialog();
+  //   }
+  //   SnackbarHelper.showSnackbar(title: "Failed", message: error);
+  // }
 
   Widget get empProfileImage => Obx(() {
         final imageString = homeController.empImage.value;

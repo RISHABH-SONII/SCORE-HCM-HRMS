@@ -147,8 +147,7 @@ class LeaveListForApproverScreen extends StatelessWidget {
                     final leaveApplyDate = list[index].leaveApplydate ?? 0;
                     final leaveId = list[index].leaveId ?? 0;
                     final leaveToDate = list[index].leaveToDate ?? 0;
-                    final compOffAgainstDate =
-                        list[index].compOffAgainstDate ?? 0;
+                    final compOffAgainstDate = list[index].compOffAgainstDate;
                     final contactPersonAddress =
                         list[index].contactPersonAddress ?? "";
                     final leaveTypeId = list[index].leaveTypeId ?? 0;
