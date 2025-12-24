@@ -181,7 +181,7 @@ class LocationService {
   }
 
   Future<String?> getAndroidId() async {
-    const platform = MethodChannel('com.example.facerecognition_flutter/device_id');
+    const platform = MethodChannel('com.scorehcm.sharp/device_id');
     try {
       final String? androidId = await platform.invokeMethod('getAndroidId');
       return androidId;
@@ -192,7 +192,7 @@ class LocationService {
   }
 
   Future<String?> getIosId() async{
-    const platform = MethodChannel('com.example.facerecognition_flutter/device_info');
+    const platform = MethodChannel('com.scorehcm.sharp/device_info');
     try {
       final String deviceId = await platform.invokeMethod('getDeviceId');
       return deviceId;

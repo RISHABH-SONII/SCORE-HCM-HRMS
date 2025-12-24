@@ -1,4 +1,4 @@
-package com.example.facerecognition_flutter
+package com.scorehcm.sharp
 
 import io.flutter.embedding.android.FlutterActivity
 import android.os.Bundle
@@ -9,7 +9,7 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 class MainActivity: FlutterActivity() {
-    private val CHANNEL = "com.example.facerecognition_flutter/device_id"
+    private val CHANNEL = "com.scorehcm.sharp/device_id"
     private val TAG = "DEVICE_ID"
 
     override fun configureFlutterEngine(@NonNull flutterEngine: FlutterEngine) {

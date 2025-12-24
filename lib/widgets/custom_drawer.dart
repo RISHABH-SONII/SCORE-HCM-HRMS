@@ -343,7 +343,7 @@ class CustomDrawer extends StatelessWidget {
             Text(
               title,
               style: AppFonts.Montserrat.copyWith(
-                  fontSize: 12,
+                  fontSize: 13,
                   fontWeight: FontWeight.w500,
                   color: Colors.black87),
             ),

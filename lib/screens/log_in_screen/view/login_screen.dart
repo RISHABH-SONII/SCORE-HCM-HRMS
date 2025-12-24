@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:score_hcm/utils/appfonts.dart';
 import 'package:score_hcm/utils/dialog_helper.dart';
 
+import '../../../utils/snackbar_helper.dart';
 import '../controller/login_controller.dart';
 
 class LoginScreen extends StatelessWidget {
@@ -47,7 +48,8 @@ class LoginScreen extends StatelessWidget {
                     alignment: Alignment.topCenter,
                     child: Text(
                       "HR MOBILE APPLICATION",
-                      style: AppFonts.Montserrat.copyWith(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w600),
+                      style: AppFonts.Montserrat.copyWith(
+                          color: Colors.white, fontSize: 20, fontWeight: FontWeight.w600),
                     ),
                   ),
                 ),
@@ -137,7 +139,7 @@ class LoginScreen extends StatelessWidget {
                         const SizedBox(height: 12),
                         // Password Field
                         Obx(
-                          ()=> TextField(
+                          () => TextField(
                             controller: loginController.passwordController,
                             obscureText: loginController.showPassword.value,
                             decoration: InputDecoration(
@@ -172,12 +174,23 @@ class LoginScreen extends StatelessWidget {
                         // Login Button
                         GestureDetector(
                           onTap: () {
-                            DialogHelper.showLoading();
-                            //  Get.toNamed(Routes.homeScreen);
-                            // Get.toNamed('/login');
+                            final companyCode =
+                                loginController.companyCodeController.text.trim();
+                            final username =
+                                loginController.usernameController.text.trim();
+                            final password =
+                                loginController.passwordController.text.trim();
 
-                            loginController.loginApi(loginController.usernameController.text.trim(), loginController.passwordController.text.trim(), loginController.companyCodeController.text.trim());
-                            print("calling method");
+                            if (companyCode.isEmpty ||
+                                username.isEmpty ||
+                                password.isEmpty) {
+                              SnackbarHelper.showSnackbar(
+                                  title: "Error", message: "Fill Details");
+                            } else {
+                              DialogHelper.showLoading();
+                              loginController.loginApi(username, password, companyCode);
+                              print("calling method");
+                            }
                           },
                           child: Container(
                             width: 226,
@@ -195,7 +208,10 @@ class LoginScreen extends StatelessWidget {
                             child: Center(
                               child: Text(
                                 "LogIn",
-                                style: AppFonts.Montserrat.copyWith(fontWeight: FontWeight.w500, fontSize: 20, color: Colors.white),
+                                style: AppFonts.Montserrat.copyWith(
+                                    fontWeight: FontWeight.w500,
+                                    fontSize: 20,
+                                    color: Colors.white),
                               ),
                             ),
                           ),
@@ -205,26 +221,26 @@ class LoginScreen extends StatelessWidget {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            TextButton(
-                              onPressed: () {},
-                              child: Text(
-                                'Register',
-                                style: AppFonts.Montserrat.copyWith(fontWeight: FontWeight.w500, fontSize: 18, color: Color(0xff4B4C4C)),
-                              ),
-                            ),
-                            TextButton(
-                              onPressed: () {},
-                              child: Text(
-                                'Forgot Password?',
-                                style: AppFonts.Montserrat.copyWith(
-                                    fontWeight: FontWeight.w500,
-                                    fontSize: 18,
-                                    decoration: TextDecoration.underline,
-                                    // Adds underline to the text
-
-                                    color: const Color(0xff4B4C4C)),
-                              ),
-                            ),
+                            // TextButton(
+                            //   onPressed: () {},
+                            //   child: Text(
+                            //     'Register',
+                            //     style: AppFonts.Montserrat.copyWith(fontWeight: FontWeight.w500, fontSize: 18, color: Color(0xff4B4C4C)),
+                            //   ),
+                            // ),
+                            // TextButton(
+                            //   onPressed: () {},
+                            //   child: Text(
+                            //     'Forgot Password?',
+                            //     style: AppFonts.Montserrat.copyWith(
+                            //         fontWeight: FontWeight.w500,
+                            //         fontSize: 18,
+                            //         decoration: TextDecoration.underline,
+                            //         // Adds underline to the text
+                            //
+                            //         color: const Color(0xff4B4C4C)),
+                            //   ),
+                            // ),
                           ],
                         ),
                         const SizedBox(

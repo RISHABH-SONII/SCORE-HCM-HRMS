@@ -12,9 +12,9 @@ import 'package:score_hcm/utils/snackbar_helper.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class LoginController extends GetxController {
-  TextEditingController companyCodeController = TextEditingController(text: "sat10126");
-  TextEditingController usernameController = TextEditingController(text: "100100");
-  TextEditingController passwordController = TextEditingController(text: "SK0re@3456");
+  TextEditingController companyCodeController = TextEditingController();
+  TextEditingController usernameController = TextEditingController();
+  TextEditingController passwordController = TextEditingController();
   // TextEditingController companyCodeController = TextEditingController(text: "dem10004");
   // TextEditingController usernameController = TextEditingController(text: "100100");
   // TextEditingController passwordController = TextEditingController(text: "Tatwamasi@2017");
@@ -56,7 +56,15 @@ class LoginController extends GetxController {
         print("Session Cookie: $sessionCookie");
       }
 
-      if (response.statusCode == 200 && response.statusCode != false) {
+
+      final decodedResponse = jsonDecode(response.body);
+      final loginResponse2 = LoginResponse.fromJson(decodedResponse);
+      final data = loginResponse2.data;
+      final message = loginResponse2.message;
+      final status = loginResponse2.success;
+
+
+      if (response.statusCode == 200 && status == true && data != null) {
         loading.value = false;
         SnackbarHelper.showSnackbar(title: "Success", message: "Login Successful");
         print("response body ::: ${response.body}");

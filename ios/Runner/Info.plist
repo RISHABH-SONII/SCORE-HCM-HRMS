@@ -46,10 +46,33 @@
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>NSLocationWhenInUseUsageDescription</key>
-    <string>We need access to your location for ...</string>
+    <string>We use your location to record your current job site when clocking in or out</string>
     <key>NSLocationAlwaysUsageDescription</key>
-    <string>We need access to your location for ...</string>
+    <string>We use your location to automatically detect when you are at your job site, even when the app is not open, to ensure accurate attendance tracking.</string>
     <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-    <string>We need access to your location even when the app is in background.</string>
+    <string>We use your location in both foreground and background to record worksite presence and support automatic punch in/out features.</string>
+    	<!-- 📍 Location permissions -->
+    	<key>NSLocationWhenInUseUsageDescription</key>
+    	<string>Score HCM access to your location for location-based features.</string>
+    	<key>NSLocationAlwaysUsageDescription</key>
+    	<string>Score HCM access to your location for background tracking.</string>
+    	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+    	<string>We need access to your location even when the app runs in the background.</string>
+
+    	<!-- 📸 Camera access (for FaceSDK / photo capture) -->
+    	<key>NSCameraUsageDescription</key>
+    	<string>Score HCM need Camera access is required to capture photos and perform face detection.</string>
+
+    	<!-- 🖼️ Photo library access (for reading images/videos) -->
+    	<key>NSPhotoLibraryUsageDescription</key>
+    	<string>Photo library access is needed to allow you to select and upload profile photos or documents from your device.</string>
+
+    	<!-- 💾 Photo library add permission (for saving images/videos) -->
+    	<key>NSPhotoLibraryAddUsageDescription</key>
+    	<string>We need permission to save captured photos or attendance images to your device gallery for your records.</string>
+
+    	<!-- 🎙️ Microphone access (optional — if recording audio/video) -->
+    	<key>NSMicrophoneUsageDescription</key>
+    	<string>Microphone access is used only if you record audio or video for verification or support purposes.</string>
 </dict>
 </plist>
